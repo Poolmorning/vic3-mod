@@ -1,4 +1,4 @@
-# V3 年度统计记录器（V3 Statistics Recorder）
+# V3 统计年鉴（V3 Statistical Yearbook）
 
 一个维多利亚 3 mod：**每年 1 月 1 日自动记录玩家国家的 GDP、人口、识字率等 14 项指标**，
 在游戏内点一次决议即可把 1836 年以来的全部年度数据写到日志，再用附带脚本一键生成 Excel。
@@ -10,8 +10,8 @@
 ## 目录结构
 
 ```
-v3-stats-recorder/
-├─ V3StatsRecorder/                     ← 整个文件夹复制到 mod 目录
+vic3-mod/
+├─ V3StatisticalYearbook/                     ← 整个文件夹复制到 mod 目录
 │  ├─ .metadata/metadata.json
 │  ├─ common/
 │  │  ├─ on_actions/00_v3s_on_actions.txt          # 挂到每年 1 月 1 日的国家脉冲
@@ -34,11 +34,11 @@ v3-stats-recorder/
 
 ## 安装
 
-1. 把 `V3StatsRecorder` 文件夹复制到：
-   `文档\Paradox Interactive\Victoria 3\mod\V3StatsRecorder`
-2. 启动游戏启动器 → **播放集** → 添加 mod → 勾选 **V3 Statistics Recorder** → 开始游戏（1836 开局即可）。
+1. 把 `V3StatisticalYearbook` 文件夹复制到：
+   `文档\Paradox Interactive\Victoria 3\mod\V3StatisticalYearbook`
+2. 启动游戏启动器 → **播放集** → 添加 mod → 勾选 **V3 Statistical Yearbook** → 开始游戏（1836 开局即可）。
 3. 如果启动器里看不到它：重启一次启动器。若提示版本不兼容，把
-   `V3StatsRecorder/.metadata/metadata.json` 里的 `supported_game_version` 改成你的版本号
+   `V3StatisticalYearbook/.metadata/metadata.json` 里的 `supported_game_version` 改成你的版本号
    （默认 `1.13.*`，也可以写成 `*`）。
 
 ## 使用

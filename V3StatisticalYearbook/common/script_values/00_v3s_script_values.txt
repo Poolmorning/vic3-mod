@@ -1,4 +1,4 @@
-﻿# V3 Statistics Recorder - script values
+﻿# V3 Statistical Yearbook - script values
 
 # GDP per capita = GDP / total population. Guard against a zero population.
 v3s_gdppc_value = {

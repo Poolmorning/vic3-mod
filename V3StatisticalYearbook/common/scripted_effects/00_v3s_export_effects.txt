@@ -1,4 +1,4 @@
-﻿# V3 Statistics Recorder - export effect
+﻿# V3 Statistical Yearbook - export effect
 
 # Root scope: country (the player's country).
 # Writes one line per recorded year to logs/debug.log. Each line starts with V3S;

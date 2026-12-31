@@ -1,4 +1,4 @@
-﻿# V3 Statistics Recorder - decisions
+﻿# V3 Statistical Yearbook - decisions
 
 # Manually take the snapshot for the current year if it does not exist yet.
 v3s_record_now_decision = {

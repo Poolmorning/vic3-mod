@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Victoria 3 Statistics Recorder - export logs/debug.log to Excel.
+"""V3 Statistical Yearbook - export logs/debug.log to Excel.
 
 The mod writes one line per recorded year into Victoria 3's logs/debug.log when
 you take the "Export Statistics to Log" decision in game. Each such line starts
@@ -267,7 +267,7 @@ def write_xlsx(records: dict, path: Path) -> bool:
 def main() -> int:
     here = Path(__file__).resolve().parent
     ap = argparse.ArgumentParser(
-        description="把维多利亚 3 mod《V3 Statistics Recorder》写入 logs/debug.log 的 V3S 数据行导出成 Excel。"
+        description="把维多利亚 3 mod《V3 统计年鉴》写入 logs/debug.log 的 V3S 数据行导出成 Excel。"
     )
     ap.add_argument("--log", help="debug.log 的完整路径（默认自动在文档目录里找）")
     ap.add_argument("--out", default=str(here / "v3_stats_export.xlsx"), help="输出的 xlsx 路径")

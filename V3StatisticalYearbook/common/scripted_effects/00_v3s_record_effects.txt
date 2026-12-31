@@ -1,4 +1,4 @@
-﻿# V3 Statistics Recorder - recording effects
+﻿# V3 Statistical Yearbook - recording effects
 
 # Root scope: country.
 # $YEAR$ is the four-digit year whose storage slot is written.

@@ -1,4 +1,4 @@
-﻿# V3 Statistics Recorder - on_action hooks
+﻿# V3 Statistical Yearbook - on_action hooks
 # Append to the vanilla country pulse instead of redefining its contents.
 
 on_yearly_pulse_country = {
