@@ -1,5 +1,7 @@
 # V3 统计年鉴（V3 Statistical Yearbook）
 
+> 当前版本 **v0.1** ｜ [下载发布包](https://github.com/Poolmorning/vic3-mod/releases/tag/v0.1) ｜ [更新日志](CHANGELOG.md)
+
 一个维多利亚 3 mod：**每年 1 月 1 日自动记录玩家国家的 GDP、人口、识字率等 14 项指标**，
 在游戏内点一次决议即可把 1836 年以来的全部年度数据写到日志，再用附带脚本一键生成 Excel。
 
