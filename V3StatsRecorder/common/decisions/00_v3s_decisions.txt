@@ -1,0 +1,17 @@
+﻿# V3 Statistics Recorder - decisions
+
+# Manually take the snapshot for the current year if it does not exist yet.
+v3s_record_now_decision = {
+	is_shown = { is_ai = no }
+	possible = { always = yes }
+	when_taken = { v3s_record_yearly_if_missing = yes }
+	ai_chance = { base = 0 }
+}
+
+# Dump every recorded year to logs/debug.log.
+v3s_export_stats_decision = {
+	is_shown = { is_ai = no }
+	possible = { always = yes }
+	when_taken = { v3s_export_stats = yes }
+	ai_chance = { base = 0 }
+}

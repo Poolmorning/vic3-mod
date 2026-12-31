@@ -1,0 +1,5 @@
+﻿l_simp_chinese:
+ v3s_record_now_decision: "记录本年度统计数据"
+ v3s_record_now_decision_desc: "手动记录当前国家本年度的数据快照：GDP、人均GDP、人口、识字率、平均生活水平、合法性、威望、国库黄金、激进派、忠诚派、恶名、已研究科技、陆军规模、建筑等级。若本年已有记录则不做任何改动。每年 1 月 1 日也会自动记录一次。"
+ v3s_export_stats_decision: "导出统计数据到日志"
+ v3s_export_stats_decision_desc: "把所有已记录的年度统计数据（1836 年起）写入 logs/debug.log。之后运行 tools/export_stats.py 即可生成 Excel 表格。"

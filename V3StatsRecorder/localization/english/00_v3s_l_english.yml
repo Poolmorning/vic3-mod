@@ -1,0 +1,5 @@
+﻿l_english:
+ v3s_record_now_decision: "Record This Year's Statistics"
+ v3s_record_now_decision_desc: "Take a snapshot of your country for the current year: GDP, GDP per capita, population, literacy rate, standard of living, legitimacy, prestige, gold reserves, radicals, loyalists, infamy, researched technologies, army size and building levels. Does nothing if this year is already recorded. Snapshots are also taken automatically on 1 January every year."
+ v3s_export_stats_decision: "Export Statistics to Log"
+ v3s_export_stats_decision_desc: "Write every recorded year of statistics (1836 onward) to logs/debug.log. Afterwards run tools/export_stats.py to turn that log into an Excel workbook."

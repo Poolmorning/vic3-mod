@@ -1,0 +1,233 @@
+﻿# V3 Statistics Recorder - recording effects
+
+# Root scope: country.
+# $YEAR$ is the four-digit year whose storage slot is written.
+v3s_record_year = {
+	set_variable = { name = v3s_gdp_$YEAR$ value = gdp }
+	set_variable = { name = v3s_gdppc_$YEAR$ value = v3s_gdppc_value }
+	set_variable = { name = v3s_pop_$YEAR$ value = total_population }
+	set_variable = { name = v3s_lit_$YEAR$ value = literacy_rate }
+	set_variable = { name = v3s_sol_$YEAR$ value = average_sol }
+	set_variable = { name = v3s_leg_$YEAR$ value = legitimacy }
+	set_variable = { name = v3s_pr_$YEAR$ value = prestige }
+	set_variable = { name = v3s_gold_$YEAR$ value = gold_reserves }
+	set_variable = { name = v3s_rad_$YEAR$ value = radical_fraction }
+	set_variable = { name = v3s_loy_$YEAR$ value = loyalist_fraction }
+	set_variable = { name = v3s_inf_$YEAR$ value = infamy }
+	set_variable = { name = v3s_tech_$YEAR$ value = techs_researched }
+	set_variable = { name = v3s_army_$YEAR$ value = army_size }
+	set_variable = { name = v3s_bld_$YEAR$ value = building_levels }
+}
+
+# Root scope: country. Reads the current year and stores this year's snapshot.
+# Called on 1 January from on_yearly_pulse_country (always overwrites).
+v3s_record_yearly = {
+	if = { limit = { year = 1836 } v3s_record_year = { YEAR = 1836 } }
+	else_if = { limit = { year = 1837 } v3s_record_year = { YEAR = 1837 } }
+	else_if = { limit = { year = 1838 } v3s_record_year = { YEAR = 1838 } }
+	else_if = { limit = { year = 1839 } v3s_record_year = { YEAR = 1839 } }
+	else_if = { limit = { year = 1840 } v3s_record_year = { YEAR = 1840 } }
+	else_if = { limit = { year = 1841 } v3s_record_year = { YEAR = 1841 } }
+	else_if = { limit = { year = 1842 } v3s_record_year = { YEAR = 1842 } }
+	else_if = { limit = { year = 1843 } v3s_record_year = { YEAR = 1843 } }
+	else_if = { limit = { year = 1844 } v3s_record_year = { YEAR = 1844 } }
+	else_if = { limit = { year = 1845 } v3s_record_year = { YEAR = 1845 } }
+	else_if = { limit = { year = 1846 } v3s_record_year = { YEAR = 1846 } }
+	else_if = { limit = { year = 1847 } v3s_record_year = { YEAR = 1847 } }
+	else_if = { limit = { year = 1848 } v3s_record_year = { YEAR = 1848 } }
+	else_if = { limit = { year = 1849 } v3s_record_year = { YEAR = 1849 } }
+	else_if = { limit = { year = 1850 } v3s_record_year = { YEAR = 1850 } }
+	else_if = { limit = { year = 1851 } v3s_record_year = { YEAR = 1851 } }
+	else_if = { limit = { year = 1852 } v3s_record_year = { YEAR = 1852 } }
+	else_if = { limit = { year = 1853 } v3s_record_year = { YEAR = 1853 } }
+	else_if = { limit = { year = 1854 } v3s_record_year = { YEAR = 1854 } }
+	else_if = { limit = { year = 1855 } v3s_record_year = { YEAR = 1855 } }
+	else_if = { limit = { year = 1856 } v3s_record_year = { YEAR = 1856 } }
+	else_if = { limit = { year = 1857 } v3s_record_year = { YEAR = 1857 } }
+	else_if = { limit = { year = 1858 } v3s_record_year = { YEAR = 1858 } }
+	else_if = { limit = { year = 1859 } v3s_record_year = { YEAR = 1859 } }
+	else_if = { limit = { year = 1860 } v3s_record_year = { YEAR = 1860 } }
+	else_if = { limit = { year = 1861 } v3s_record_year = { YEAR = 1861 } }
+	else_if = { limit = { year = 1862 } v3s_record_year = { YEAR = 1862 } }
+	else_if = { limit = { year = 1863 } v3s_record_year = { YEAR = 1863 } }
+	else_if = { limit = { year = 1864 } v3s_record_year = { YEAR = 1864 } }
+	else_if = { limit = { year = 1865 } v3s_record_year = { YEAR = 1865 } }
+	else_if = { limit = { year = 1866 } v3s_record_year = { YEAR = 1866 } }
+	else_if = { limit = { year = 1867 } v3s_record_year = { YEAR = 1867 } }
+	else_if = { limit = { year = 1868 } v3s_record_year = { YEAR = 1868 } }
+	else_if = { limit = { year = 1869 } v3s_record_year = { YEAR = 1869 } }
+	else_if = { limit = { year = 1870 } v3s_record_year = { YEAR = 1870 } }
+	else_if = { limit = { year = 1871 } v3s_record_year = { YEAR = 1871 } }
+	else_if = { limit = { year = 1872 } v3s_record_year = { YEAR = 1872 } }
+	else_if = { limit = { year = 1873 } v3s_record_year = { YEAR = 1873 } }
+	else_if = { limit = { year = 1874 } v3s_record_year = { YEAR = 1874 } }
+	else_if = { limit = { year = 1875 } v3s_record_year = { YEAR = 1875 } }
+	else_if = { limit = { year = 1876 } v3s_record_year = { YEAR = 1876 } }
+	else_if = { limit = { year = 1877 } v3s_record_year = { YEAR = 1877 } }
+	else_if = { limit = { year = 1878 } v3s_record_year = { YEAR = 1878 } }
+	else_if = { limit = { year = 1879 } v3s_record_year = { YEAR = 1879 } }
+	else_if = { limit = { year = 1880 } v3s_record_year = { YEAR = 1880 } }
+	else_if = { limit = { year = 1881 } v3s_record_year = { YEAR = 1881 } }
+	else_if = { limit = { year = 1882 } v3s_record_year = { YEAR = 1882 } }
+	else_if = { limit = { year = 1883 } v3s_record_year = { YEAR = 1883 } }
+	else_if = { limit = { year = 1884 } v3s_record_year = { YEAR = 1884 } }
+	else_if = { limit = { year = 1885 } v3s_record_year = { YEAR = 1885 } }
+	else_if = { limit = { year = 1886 } v3s_record_year = { YEAR = 1886 } }
+	else_if = { limit = { year = 1887 } v3s_record_year = { YEAR = 1887 } }
+	else_if = { limit = { year = 1888 } v3s_record_year = { YEAR = 1888 } }
+	else_if = { limit = { year = 1889 } v3s_record_year = { YEAR = 1889 } }
+	else_if = { limit = { year = 1890 } v3s_record_year = { YEAR = 1890 } }
+	else_if = { limit = { year = 1891 } v3s_record_year = { YEAR = 1891 } }
+	else_if = { limit = { year = 1892 } v3s_record_year = { YEAR = 1892 } }
+	else_if = { limit = { year = 1893 } v3s_record_year = { YEAR = 1893 } }
+	else_if = { limit = { year = 1894 } v3s_record_year = { YEAR = 1894 } }
+	else_if = { limit = { year = 1895 } v3s_record_year = { YEAR = 1895 } }
+	else_if = { limit = { year = 1896 } v3s_record_year = { YEAR = 1896 } }
+	else_if = { limit = { year = 1897 } v3s_record_year = { YEAR = 1897 } }
+	else_if = { limit = { year = 1898 } v3s_record_year = { YEAR = 1898 } }
+	else_if = { limit = { year = 1899 } v3s_record_year = { YEAR = 1899 } }
+	else_if = { limit = { year = 1900 } v3s_record_year = { YEAR = 1900 } }
+	else_if = { limit = { year = 1901 } v3s_record_year = { YEAR = 1901 } }
+	else_if = { limit = { year = 1902 } v3s_record_year = { YEAR = 1902 } }
+	else_if = { limit = { year = 1903 } v3s_record_year = { YEAR = 1903 } }
+	else_if = { limit = { year = 1904 } v3s_record_year = { YEAR = 1904 } }
+	else_if = { limit = { year = 1905 } v3s_record_year = { YEAR = 1905 } }
+	else_if = { limit = { year = 1906 } v3s_record_year = { YEAR = 1906 } }
+	else_if = { limit = { year = 1907 } v3s_record_year = { YEAR = 1907 } }
+	else_if = { limit = { year = 1908 } v3s_record_year = { YEAR = 1908 } }
+	else_if = { limit = { year = 1909 } v3s_record_year = { YEAR = 1909 } }
+	else_if = { limit = { year = 1910 } v3s_record_year = { YEAR = 1910 } }
+	else_if = { limit = { year = 1911 } v3s_record_year = { YEAR = 1911 } }
+	else_if = { limit = { year = 1912 } v3s_record_year = { YEAR = 1912 } }
+	else_if = { limit = { year = 1913 } v3s_record_year = { YEAR = 1913 } }
+	else_if = { limit = { year = 1914 } v3s_record_year = { YEAR = 1914 } }
+	else_if = { limit = { year = 1915 } v3s_record_year = { YEAR = 1915 } }
+	else_if = { limit = { year = 1916 } v3s_record_year = { YEAR = 1916 } }
+	else_if = { limit = { year = 1917 } v3s_record_year = { YEAR = 1917 } }
+	else_if = { limit = { year = 1918 } v3s_record_year = { YEAR = 1918 } }
+	else_if = { limit = { year = 1919 } v3s_record_year = { YEAR = 1919 } }
+	else_if = { limit = { year = 1920 } v3s_record_year = { YEAR = 1920 } }
+	else_if = { limit = { year = 1921 } v3s_record_year = { YEAR = 1921 } }
+	else_if = { limit = { year = 1922 } v3s_record_year = { YEAR = 1922 } }
+	else_if = { limit = { year = 1923 } v3s_record_year = { YEAR = 1923 } }
+	else_if = { limit = { year = 1924 } v3s_record_year = { YEAR = 1924 } }
+	else_if = { limit = { year = 1925 } v3s_record_year = { YEAR = 1925 } }
+	else_if = { limit = { year = 1926 } v3s_record_year = { YEAR = 1926 } }
+	else_if = { limit = { year = 1927 } v3s_record_year = { YEAR = 1927 } }
+	else_if = { limit = { year = 1928 } v3s_record_year = { YEAR = 1928 } }
+	else_if = { limit = { year = 1929 } v3s_record_year = { YEAR = 1929 } }
+	else_if = { limit = { year = 1930 } v3s_record_year = { YEAR = 1930 } }
+	else_if = { limit = { year = 1931 } v3s_record_year = { YEAR = 1931 } }
+	else_if = { limit = { year = 1932 } v3s_record_year = { YEAR = 1932 } }
+	else_if = { limit = { year = 1933 } v3s_record_year = { YEAR = 1933 } }
+	else_if = { limit = { year = 1934 } v3s_record_year = { YEAR = 1934 } }
+	else_if = { limit = { year = 1935 } v3s_record_year = { YEAR = 1935 } }
+	else_if = { limit = { year = 1936 } v3s_record_year = { YEAR = 1936 } }
+}
+
+# Root scope: country. Same chain, but only writes a year that has no snapshot yet.
+# Used by the manual decision so it cannot overwrite the 1 January snapshot.
+v3s_record_yearly_if_missing = {
+	if = { limit = { year = 1836 NOT = { has_variable = v3s_gdp_1836 } } v3s_record_year = { YEAR = 1836 } }
+	else_if = { limit = { year = 1837 NOT = { has_variable = v3s_gdp_1837 } } v3s_record_year = { YEAR = 1837 } }
+	else_if = { limit = { year = 1838 NOT = { has_variable = v3s_gdp_1838 } } v3s_record_year = { YEAR = 1838 } }
+	else_if = { limit = { year = 1839 NOT = { has_variable = v3s_gdp_1839 } } v3s_record_year = { YEAR = 1839 } }
+	else_if = { limit = { year = 1840 NOT = { has_variable = v3s_gdp_1840 } } v3s_record_year = { YEAR = 1840 } }
+	else_if = { limit = { year = 1841 NOT = { has_variable = v3s_gdp_1841 } } v3s_record_year = { YEAR = 1841 } }
+	else_if = { limit = { year = 1842 NOT = { has_variable = v3s_gdp_1842 } } v3s_record_year = { YEAR = 1842 } }
+	else_if = { limit = { year = 1843 NOT = { has_variable = v3s_gdp_1843 } } v3s_record_year = { YEAR = 1843 } }
+	else_if = { limit = { year = 1844 NOT = { has_variable = v3s_gdp_1844 } } v3s_record_year = { YEAR = 1844 } }
+	else_if = { limit = { year = 1845 NOT = { has_variable = v3s_gdp_1845 } } v3s_record_year = { YEAR = 1845 } }
+	else_if = { limit = { year = 1846 NOT = { has_variable = v3s_gdp_1846 } } v3s_record_year = { YEAR = 1846 } }
+	else_if = { limit = { year = 1847 NOT = { has_variable = v3s_gdp_1847 } } v3s_record_year = { YEAR = 1847 } }
+	else_if = { limit = { year = 1848 NOT = { has_variable = v3s_gdp_1848 } } v3s_record_year = { YEAR = 1848 } }
+	else_if = { limit = { year = 1849 NOT = { has_variable = v3s_gdp_1849 } } v3s_record_year = { YEAR = 1849 } }
+	else_if = { limit = { year = 1850 NOT = { has_variable = v3s_gdp_1850 } } v3s_record_year = { YEAR = 1850 } }
+	else_if = { limit = { year = 1851 NOT = { has_variable = v3s_gdp_1851 } } v3s_record_year = { YEAR = 1851 } }
+	else_if = { limit = { year = 1852 NOT = { has_variable = v3s_gdp_1852 } } v3s_record_year = { YEAR = 1852 } }
+	else_if = { limit = { year = 1853 NOT = { has_variable = v3s_gdp_1853 } } v3s_record_year = { YEAR = 1853 } }
+	else_if = { limit = { year = 1854 NOT = { has_variable = v3s_gdp_1854 } } v3s_record_year = { YEAR = 1854 } }
+	else_if = { limit = { year = 1855 NOT = { has_variable = v3s_gdp_1855 } } v3s_record_year = { YEAR = 1855 } }
+	else_if = { limit = { year = 1856 NOT = { has_variable = v3s_gdp_1856 } } v3s_record_year = { YEAR = 1856 } }
+	else_if = { limit = { year = 1857 NOT = { has_variable = v3s_gdp_1857 } } v3s_record_year = { YEAR = 1857 } }
+	else_if = { limit = { year = 1858 NOT = { has_variable = v3s_gdp_1858 } } v3s_record_year = { YEAR = 1858 } }
+	else_if = { limit = { year = 1859 NOT = { has_variable = v3s_gdp_1859 } } v3s_record_year = { YEAR = 1859 } }
+	else_if = { limit = { year = 1860 NOT = { has_variable = v3s_gdp_1860 } } v3s_record_year = { YEAR = 1860 } }
+	else_if = { limit = { year = 1861 NOT = { has_variable = v3s_gdp_1861 } } v3s_record_year = { YEAR = 1861 } }
+	else_if = { limit = { year = 1862 NOT = { has_variable = v3s_gdp_1862 } } v3s_record_year = { YEAR = 1862 } }
+	else_if = { limit = { year = 1863 NOT = { has_variable = v3s_gdp_1863 } } v3s_record_year = { YEAR = 1863 } }
+	else_if = { limit = { year = 1864 NOT = { has_variable = v3s_gdp_1864 } } v3s_record_year = { YEAR = 1864 } }
+	else_if = { limit = { year = 1865 NOT = { has_variable = v3s_gdp_1865 } } v3s_record_year = { YEAR = 1865 } }
+	else_if = { limit = { year = 1866 NOT = { has_variable = v3s_gdp_1866 } } v3s_record_year = { YEAR = 1866 } }
+	else_if = { limit = { year = 1867 NOT = { has_variable = v3s_gdp_1867 } } v3s_record_year = { YEAR = 1867 } }
+	else_if = { limit = { year = 1868 NOT = { has_variable = v3s_gdp_1868 } } v3s_record_year = { YEAR = 1868 } }
+	else_if = { limit = { year = 1869 NOT = { has_variable = v3s_gdp_1869 } } v3s_record_year = { YEAR = 1869 } }
+	else_if = { limit = { year = 1870 NOT = { has_variable = v3s_gdp_1870 } } v3s_record_year = { YEAR = 1870 } }
+	else_if = { limit = { year = 1871 NOT = { has_variable = v3s_gdp_1871 } } v3s_record_year = { YEAR = 1871 } }
+	else_if = { limit = { year = 1872 NOT = { has_variable = v3s_gdp_1872 } } v3s_record_year = { YEAR = 1872 } }
+	else_if = { limit = { year = 1873 NOT = { has_variable = v3s_gdp_1873 } } v3s_record_year = { YEAR = 1873 } }
+	else_if = { limit = { year = 1874 NOT = { has_variable = v3s_gdp_1874 } } v3s_record_year = { YEAR = 1874 } }
+	else_if = { limit = { year = 1875 NOT = { has_variable = v3s_gdp_1875 } } v3s_record_year = { YEAR = 1875 } }
+	else_if = { limit = { year = 1876 NOT = { has_variable = v3s_gdp_1876 } } v3s_record_year = { YEAR = 1876 } }
+	else_if = { limit = { year = 1877 NOT = { has_variable = v3s_gdp_1877 } } v3s_record_year = { YEAR = 1877 } }
+	else_if = { limit = { year = 1878 NOT = { has_variable = v3s_gdp_1878 } } v3s_record_year = { YEAR = 1878 } }
+	else_if = { limit = { year = 1879 NOT = { has_variable = v3s_gdp_1879 } } v3s_record_year = { YEAR = 1879 } }
+	else_if = { limit = { year = 1880 NOT = { has_variable = v3s_gdp_1880 } } v3s_record_year = { YEAR = 1880 } }
+	else_if = { limit = { year = 1881 NOT = { has_variable = v3s_gdp_1881 } } v3s_record_year = { YEAR = 1881 } }
+	else_if = { limit = { year = 1882 NOT = { has_variable = v3s_gdp_1882 } } v3s_record_year = { YEAR = 1882 } }
+	else_if = { limit = { year = 1883 NOT = { has_variable = v3s_gdp_1883 } } v3s_record_year = { YEAR = 1883 } }
+	else_if = { limit = { year = 1884 NOT = { has_variable = v3s_gdp_1884 } } v3s_record_year = { YEAR = 1884 } }
+	else_if = { limit = { year = 1885 NOT = { has_variable = v3s_gdp_1885 } } v3s_record_year = { YEAR = 1885 } }
+	else_if = { limit = { year = 1886 NOT = { has_variable = v3s_gdp_1886 } } v3s_record_year = { YEAR = 1886 } }
+	else_if = { limit = { year = 1887 NOT = { has_variable = v3s_gdp_1887 } } v3s_record_year = { YEAR = 1887 } }
+	else_if = { limit = { year = 1888 NOT = { has_variable = v3s_gdp_1888 } } v3s_record_year = { YEAR = 1888 } }
+	else_if = { limit = { year = 1889 NOT = { has_variable = v3s_gdp_1889 } } v3s_record_year = { YEAR = 1889 } }
+	else_if = { limit = { year = 1890 NOT = { has_variable = v3s_gdp_1890 } } v3s_record_year = { YEAR = 1890 } }
+	else_if = { limit = { year = 1891 NOT = { has_variable = v3s_gdp_1891 } } v3s_record_year = { YEAR = 1891 } }
+	else_if = { limit = { year = 1892 NOT = { has_variable = v3s_gdp_1892 } } v3s_record_year = { YEAR = 1892 } }
+	else_if = { limit = { year = 1893 NOT = { has_variable = v3s_gdp_1893 } } v3s_record_year = { YEAR = 1893 } }
+	else_if = { limit = { year = 1894 NOT = { has_variable = v3s_gdp_1894 } } v3s_record_year = { YEAR = 1894 } }
+	else_if = { limit = { year = 1895 NOT = { has_variable = v3s_gdp_1895 } } v3s_record_year = { YEAR = 1895 } }
+	else_if = { limit = { year = 1896 NOT = { has_variable = v3s_gdp_1896 } } v3s_record_year = { YEAR = 1896 } }
+	else_if = { limit = { year = 1897 NOT = { has_variable = v3s_gdp_1897 } } v3s_record_year = { YEAR = 1897 } }
+	else_if = { limit = { year = 1898 NOT = { has_variable = v3s_gdp_1898 } } v3s_record_year = { YEAR = 1898 } }
+	else_if = { limit = { year = 1899 NOT = { has_variable = v3s_gdp_1899 } } v3s_record_year = { YEAR = 1899 } }
+	else_if = { limit = { year = 1900 NOT = { has_variable = v3s_gdp_1900 } } v3s_record_year = { YEAR = 1900 } }
+	else_if = { limit = { year = 1901 NOT = { has_variable = v3s_gdp_1901 } } v3s_record_year = { YEAR = 1901 } }
+	else_if = { limit = { year = 1902 NOT = { has_variable = v3s_gdp_1902 } } v3s_record_year = { YEAR = 1902 } }
+	else_if = { limit = { year = 1903 NOT = { has_variable = v3s_gdp_1903 } } v3s_record_year = { YEAR = 1903 } }
+	else_if = { limit = { year = 1904 NOT = { has_variable = v3s_gdp_1904 } } v3s_record_year = { YEAR = 1904 } }
+	else_if = { limit = { year = 1905 NOT = { has_variable = v3s_gdp_1905 } } v3s_record_year = { YEAR = 1905 } }
+	else_if = { limit = { year = 1906 NOT = { has_variable = v3s_gdp_1906 } } v3s_record_year = { YEAR = 1906 } }
+	else_if = { limit = { year = 1907 NOT = { has_variable = v3s_gdp_1907 } } v3s_record_year = { YEAR = 1907 } }
+	else_if = { limit = { year = 1908 NOT = { has_variable = v3s_gdp_1908 } } v3s_record_year = { YEAR = 1908 } }
+	else_if = { limit = { year = 1909 NOT = { has_variable = v3s_gdp_1909 } } v3s_record_year = { YEAR = 1909 } }
+	else_if = { limit = { year = 1910 NOT = { has_variable = v3s_gdp_1910 } } v3s_record_year = { YEAR = 1910 } }
+	else_if = { limit = { year = 1911 NOT = { has_variable = v3s_gdp_1911 } } v3s_record_year = { YEAR = 1911 } }
+	else_if = { limit = { year = 1912 NOT = { has_variable = v3s_gdp_1912 } } v3s_record_year = { YEAR = 1912 } }
+	else_if = { limit = { year = 1913 NOT = { has_variable = v3s_gdp_1913 } } v3s_record_year = { YEAR = 1913 } }
+	else_if = { limit = { year = 1914 NOT = { has_variable = v3s_gdp_1914 } } v3s_record_year = { YEAR = 1914 } }
+	else_if = { limit = { year = 1915 NOT = { has_variable = v3s_gdp_1915 } } v3s_record_year = { YEAR = 1915 } }
+	else_if = { limit = { year = 1916 NOT = { has_variable = v3s_gdp_1916 } } v3s_record_year = { YEAR = 1916 } }
+	else_if = { limit = { year = 1917 NOT = { has_variable = v3s_gdp_1917 } } v3s_record_year = { YEAR = 1917 } }
+	else_if = { limit = { year = 1918 NOT = { has_variable = v3s_gdp_1918 } } v3s_record_year = { YEAR = 1918 } }
+	else_if = { limit = { year = 1919 NOT = { has_variable = v3s_gdp_1919 } } v3s_record_year = { YEAR = 1919 } }
+	else_if = { limit = { year = 1920 NOT = { has_variable = v3s_gdp_1920 } } v3s_record_year = { YEAR = 1920 } }
+	else_if = { limit = { year = 1921 NOT = { has_variable = v3s_gdp_1921 } } v3s_record_year = { YEAR = 1921 } }
+	else_if = { limit = { year = 1922 NOT = { has_variable = v3s_gdp_1922 } } v3s_record_year = { YEAR = 1922 } }
+	else_if = { limit = { year = 1923 NOT = { has_variable = v3s_gdp_1923 } } v3s_record_year = { YEAR = 1923 } }
+	else_if = { limit = { year = 1924 NOT = { has_variable = v3s_gdp_1924 } } v3s_record_year = { YEAR = 1924 } }
+	else_if = { limit = { year = 1925 NOT = { has_variable = v3s_gdp_1925 } } v3s_record_year = { YEAR = 1925 } }
+	else_if = { limit = { year = 1926 NOT = { has_variable = v3s_gdp_1926 } } v3s_record_year = { YEAR = 1926 } }
+	else_if = { limit = { year = 1927 NOT = { has_variable = v3s_gdp_1927 } } v3s_record_year = { YEAR = 1927 } }
+	else_if = { limit = { year = 1928 NOT = { has_variable = v3s_gdp_1928 } } v3s_record_year = { YEAR = 1928 } }
+	else_if = { limit = { year = 1929 NOT = { has_variable = v3s_gdp_1929 } } v3s_record_year = { YEAR = 1929 } }
+	else_if = { limit = { year = 1930 NOT = { has_variable = v3s_gdp_1930 } } v3s_record_year = { YEAR = 1930 } }
+	else_if = { limit = { year = 1931 NOT = { has_variable = v3s_gdp_1931 } } v3s_record_year = { YEAR = 1931 } }
+	else_if = { limit = { year = 1932 NOT = { has_variable = v3s_gdp_1932 } } v3s_record_year = { YEAR = 1932 } }
+	else_if = { limit = { year = 1933 NOT = { has_variable = v3s_gdp_1933 } } v3s_record_year = { YEAR = 1933 } }
+	else_if = { limit = { year = 1934 NOT = { has_variable = v3s_gdp_1934 } } v3s_record_year = { YEAR = 1934 } }
+	else_if = { limit = { year = 1935 NOT = { has_variable = v3s_gdp_1935 } } v3s_record_year = { YEAR = 1935 } }
+	else_if = { limit = { year = 1936 NOT = { has_variable = v3s_gdp_1936 } } v3s_record_year = { YEAR = 1936 } }
+}
+

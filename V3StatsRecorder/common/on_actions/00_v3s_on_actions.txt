@@ -1,0 +1,15 @@
+﻿# V3 Statistics Recorder - on_action hooks
+# Append to the vanilla country pulse instead of redefining its contents.
+
+on_yearly_pulse_country = {
+	on_actions = { v3s_yearly_pulse_country }
+}
+
+v3s_yearly_pulse_country = {
+	effect = {
+		if = {
+			limit = { is_player = yes }
+			v3s_record_yearly = yes
+		}
+	}
+}

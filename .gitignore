@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Distributable archives (attached to GitHub Releases instead)
+*.zip
+
+# Exported results / local logs
+debug.log
+error.log
+v3_stats_export.xlsx
+v3_stats_export.csv
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp

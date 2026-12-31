@@ -1,0 +1,13 @@
+﻿# V3 Statistics Recorder - script values
+
+# GDP per capita = GDP / total population. Guard against a zero population.
+v3s_gdppc_value = {
+	value = gdp
+	if = {
+		limit = { total_population > 0 }
+		divide = total_population
+	}
+	else = {
+		value = 0
+	}
+}

@@ -1,0 +1,136 @@
+# V3 年度统计记录器（V3 Statistics Recorder）
+
+一个维多利亚 3 mod：**每年 1 月 1 日自动记录玩家国家的 GDP、人口、识字率等 14 项指标**，
+在游戏内点一次决议即可把 1836 年以来的全部年度数据写到日志，再用附带脚本一键生成 Excel。
+
+> Victoria 3 的脚本没有直接写 `.xlsx` 的能力，所以链路是：
+> mod 把数据存进国家变量 → 导出决议把每年的记录写入 `logs/debug.log` → 本地 Python 脚本解析成 Excel。
+> 数据本身保存在存档里（变量），所以随时可以重新导出，且跨存档有效。
+
+## 目录结构
+
+```
+v3-stats-recorder/
+├─ V3StatsRecorder/                     ← 整个文件夹复制到 mod 目录
+│  ├─ .metadata/metadata.json
+│  ├─ common/
+│  │  ├─ on_actions/00_v3s_on_actions.txt          # 挂到每年 1 月 1 日的国家脉冲
+│  │  ├─ scripted_effects/00_v3s_record_effects.txt # 记录逻辑（1836–1936 共 101 年）
+│  │  ├─ scripted_effects/00_v3s_export_effects.txt # 导出逻辑（写 debug.log）
+│  │  ├─ script_values/00_v3s_script_values.txt     # 人均 GDP 计算
+│  │  └─ decisions/00_v3s_decisions.txt             # 两个决议
+│  └─ localization/
+│     ├─ english/00_v3s_l_english.yml
+│     └─ simp_chinese/00_v3s_l_simp_chinese.yml
+├─ tools/
+│  ├─ export_stats.py                  # debug.log → Excel / CSV
+│  └─ export_stats.bat                 # Windows 双击运行
+├─ sample/                             # 用模拟数据跑出来的示例输出（看效果用，非真实游戏数据）
+│  ├─ sample_output.xlsx
+│  ├─ sample_output.csv
+│  └─ fake_debug_log_excerpt.log
+└─ README.md
+```
+
+## 安装
+
+1. 把 `V3StatsRecorder` 文件夹复制到：
+   `文档\Paradox Interactive\Victoria 3\mod\V3StatsRecorder`
+2. 启动游戏启动器 → **播放集** → 添加 mod → 勾选 **V3 Statistics Recorder** → 开始游戏（1836 开局即可）。
+3. 如果启动器里看不到它：重启一次启动器。若提示版本不兼容，把
+   `V3StatsRecorder/.metadata/metadata.json` 里的 `supported_game_version` 改成你的版本号
+   （默认 `1.13.*`，也可以写成 `*`）。
+
+## 使用
+
+### 1. 自动记录
+
+每年 **1 月 1 日**，mod 自动为**玩家操控的国家**保存一份数据快照（只对玩家国家生效，AI 国家不记，不拖慢游戏）。
+1836 年如果开局当天没有自动记录（部分版本开局不触发年度脉冲），手动点一次下面的决议即可。
+
+### 2. 手动补录（可选）
+
+游戏中按 **F12** 打开「日志」窗口 → **决议** 标签 → 点击 **「记录本年度统计数据」**。
+本年已有记录时不会覆盖（所以不会破坏 1 月 1 日的自动快照）。
+
+### 3. 导出到日志
+
+同样的「决议」标签 → 点击 **「导出统计数据到日志」**。
+mod 会把所有已记录年份（1836 年起）逐行写入：
+
+```
+文档\Paradox Interactive\Victoria 3\logs\debug.log
+```
+
+每行以 `V3S;` 开头，例如：
+
+```
+V3S;1836;12345678;4.5;21000000;0.412;12.3;55;120;-150000;0.121;0.084;0.0;42;60;150;Prussia
+```
+
+### 4. 生成 Excel
+
+双击 `tools\export_stats.bat`（或命令行 `python tools\export_stats.py`）。
+脚本会自动在文档目录找 `debug.log`，在同目录生成：
+
+- `v3_stats_export.xlsx` —— 第一个工作表「年度数据」，第二个「走势图」（GDP、人均GDP、人口、识字率、平均生活水平 5 张折线图）
+- `v3_stats_export.csv` —— 纯文本备份，Excel 也能直接打开
+
+其他用法：
+
+```bash
+python tools/export_stats.py --log "D:\Documents\Paradox Interactive\Victoria 3\logs\debug.log"
+python tools/export_stats.py --out "D:\我的表格\普鲁士统计.xlsx"
+```
+
+> 生成 xlsx 需要 `openpyxl`（`pip install openpyxl`）。没装的话脚本仍会输出 CSV，并提示安装。
+> 每次导出都会把 debug.log 里**每个年份的最后一条** `V3S;` 记录取出来，所以多次点击导出决议、读不同存档都没问题。
+
+## 记录的数据（共 14 项）
+
+| Excel 列 | 脚本取值 | 说明 |
+|---|---|---|
+| GDP | `gdp` | 国家年度 GDP（游戏脚本的 yearly predicted GDP） |
+| 人均GDP | `gdp / total_population` | 脚本值 `v3s_gdppc_value` |
+| 人口 | `total_population` | 总人口 |
+| 识字率 | `literacy_rate` | 0–1 小数，Excel 按百分比显示 |
+| 平均生活水平 | `average_sol` | 全国按人口加权的平均 SoL |
+| 合法性 | `legitimacy` | 0–100 |
+| 威望 | `prestige` | |
+| 国库黄金 | `gold_reserves` | 国库储备（可为负数） |
+| 激进派比例 | `radical_fraction` | 0–1，Excel 按百分比显示 |
+| 忠诚派比例 | `loyalist_fraction` | 0–1，Excel 按百分比显示 |
+| 恶名 | `infamy` | |
+| 已研究科技 | `techs_researched` | |
+| 陆军营数 | `army_size` | |
+| 建筑等级 | `building_levels` | 非自给建筑的总等级 |
+
+每条导出行的最后一列是当时的国家名（`[THIS.GetCountry.GetNameNoFormatting]`）。
+
+## 怎么验证它工作正常（沙箱里没有游戏，需要你本机跑一遍）
+
+1. **进游戏看决议**：日志窗口（F12）→ 决议 → 应能看到「记录本年度统计数据」和「导出统计数据到日志」两条。
+2. **立刻测试**：开局点「记录本年度统计数据」→ 打开 `logs\debug.log` 搜索 `V3S;` → 应出现 1 行，以 `V3S;1836;` 开头。
+3. **测试导出**：点「导出统计数据到日志」→ debug.log 里应多出同样 1 行；运行 `export_stats.py` 应生成只有 1836 一行的表格。
+4. **等年份**：过到 1837 年 1 月 1 日后再导出，应有两行（1836、1837）；到 1840 年就是 1836–1840 五行。
+5. **如果某列是 0 / 导出为空 / 决议不显示**：打开 `logs\error.log` 搜索 `v3s` 或 `V3S`，把相关行发我，我来改。
+
+## 已知限制与注意事项
+
+- 只记录**玩家操控的国家**；若中途换国家，之前的记录留在旧国家上，新国家从当年开始记。
+- 时间范围 1836–1936（游戏结束年）。之后年份不会记录。
+- 数据存在国家变量里：每年 14 个变量，100 年最多约 1400 个变量/国家，对存档体积和性能影响很小。
+- `debug.log` 是游戏的调试日志，会同时包含其他内容；脚本只认 `V3S;` 行，互不影响。
+- 若你的 `debug.log` 里完全没有内容：用 `-debug_mode` 启动参数进一次游戏再试。
+- 依赖游戏版本里的脚本名（`gdp`、`literacy_rate`、`total_population` 等）。若游戏大版本更新后某列恒为 0，多半是名字改了，对照 `error.log` 修一下 `00_v3s_record_effects.txt` 里那一行即可。
+
+## 自定义
+
+- **加一个指标**：在 `00_v3s_record_effects.txt` 的 `v3s_record_year` 里加一行
+  `set_variable = { name = v3s_新代号_$YEAR$ value = 取值名 }`；
+  在 `00_v3s_export_effects.txt` 每一年的行里相应位置加
+  `[THIS.GetCountry.MakeScope.Var('v3s_新代号_1836').GetValue|0]`；
+  再在 `tools/export_stats.py` 的 `HEADERS` / `DECIMALS` 里补一列。
+  （改起来嫌麻烦的话也可以直接让我加。）
+- **改成记录所有国家**：不推荐——每年每国 14 个变量会产生数万个变量，明显拖慢游戏且存档膨胀。
+  如果你确实需要，可以改成"只记录玩家 + 列强"，跟我说需求即可。
