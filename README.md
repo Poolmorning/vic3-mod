@@ -1,6 +1,6 @@
 # V3 统计年鉴（V3 Statistical Yearbook）
 
-> 当前版本 **v0.1** ｜ [下载发布包](https://github.com/Poolmorning/vic3-mod/releases/tag/v0.1) ｜ [更新日志](CHANGELOG.md)
+> 当前版本 **v0.2** ｜ [下载发布包](https://github.com/Poolmorning/vic3-mod/releases/tag/v0.2) ｜ [更新日志](CHANGELOG.md)
 
 一个维多利亚 3 mod：**每年 1 月 1 日自动记录玩家国家的 GDP、人口、识字率等 14 项指标**，
 在游戏内点一次决议即可把 1836 年以来的全部年度数据写到日志，再用附带脚本一键生成 Excel。
@@ -20,7 +20,8 @@ vic3-mod/
 │  │  ├─ scripted_effects/00_v3s_record_effects.txt # 记录逻辑（1836–1936 共 101 年）
 │  │  ├─ scripted_effects/00_v3s_export_effects.txt # 导出逻辑（写 debug.log）
 │  │  ├─ script_values/00_v3s_script_values.txt     # 人均 GDP 计算
-│  │  └─ decisions/00_v3s_decisions.txt             # 两个决议
+│  │  └─ decisions/00_v3s_decisions.txt             # 两个决议（执行后触发提示事件）
+│  ├─ events/00_v3s_events.txt                     # 提示事件：告诉玩家数据写到了哪里
 │  └─ localization/
 │     ├─ english/00_v3s_l_english.yml
 │     └─ simp_chinese/00_v3s_l_simp_chinese.yml
@@ -36,12 +37,14 @@ vic3-mod/
 
 ## 安装
 
+> 下载的发布包解压后包含 `V3StatisticalYearbook/`（mod 本体）、`tools/`（Excel 导出脚本）和本说明。
+
 1. 把 `V3StatisticalYearbook` 文件夹复制到：
    `文档\Paradox Interactive\Victoria 3\mod\V3StatisticalYearbook`
 2. 启动游戏启动器 → **播放集** → 添加 mod → 勾选 **V3 Statistical Yearbook** → 开始游戏（1836 开局即可）。
 3. 如果启动器里看不到它：重启一次启动器。若提示版本不兼容，把
    `V3StatisticalYearbook/.metadata/metadata.json` 里的 `supported_game_version` 改成你的版本号
-   （默认 `1.13.*`，也可以写成 `*`）。
+   （默认 `1.15.*`，对应 1.15.3；也可以写成 `*`）。
 
 ## 使用
 
@@ -53,7 +56,7 @@ vic3-mod/
 ### 2. 手动补录（可选）
 
 游戏中按 **F12** 打开「日志」窗口 → **决议** 标签 → 点击 **「记录本年度统计数据」**。
-本年已有记录时不会覆盖（所以不会破坏 1 月 1 日的自动快照）。
+本年已有记录时不会覆盖（所以不会破坏 1 月 1 日的自动快照）。点完会弹出一个事件窗口确认「本年度统计已记录」。
 
 ### 3. 导出到日志
 
@@ -64,6 +67,9 @@ mod 会把所有已记录年份（1836 年起）逐行写入：
 文档\Paradox Interactive\Victoria 3\logs\debug.log
 ```
 
+点完会**弹出一个事件窗口**，直接告诉你数据写到了哪个文件、下一步怎么生成 Excel。
+（如果你的「文档」文件夹在别的盘，去那个盘的 `Documents\Paradox Interactive\Victoria 3\logs` 里找。）
+
 每行以 `V3S;` 开头，例如：
 
 ```
@@ -72,8 +78,8 @@ V3S;1836;12345678;4.5;21000000;0.412;12.3;55;120;-150000;0.121;0.084;0.0;42;60;1
 
 ### 4. 生成 Excel
 
-双击 `tools\export_stats.bat`（或命令行 `python tools\export_stats.py`）。
-脚本会自动在文档目录找 `debug.log`，在同目录生成：
+在解压出来的发布包里双击 `tools\export_stats.bat`（或命令行 `python tools\export_stats.py`）。
+脚本会自动找到「文档」目录里的 `debug.log`（支持文档文件夹被重定向到 D 盘等情况），在 `tools` 目录生成：
 
 - `v3_stats_export.xlsx` —— 第一个工作表「年度数据」，第二个「走势图」（GDP、人均GDP、人口、识字率、平均生活水平 5 张折线图）
 - `v3_stats_export.csv` —— 纯文本备份，Excel 也能直接打开
@@ -109,11 +115,11 @@ python tools/export_stats.py --out "D:\我的表格\普鲁士统计.xlsx"
 
 每条导出行的最后一列是当时的国家名（`[THIS.GetCountry.GetNameNoFormatting]`）。
 
-## 怎么验证它工作正常（沙箱里没有游戏，需要你本机跑一遍）
+## 怎么确认它工作正常
 
 1. **进游戏看决议**：日志窗口（F12）→ 决议 → 应能看到「记录本年度统计数据」和「导出统计数据到日志」两条。
-2. **立刻测试**：开局点「记录本年度统计数据」→ 打开 `logs\debug.log` 搜索 `V3S;` → 应出现 1 行，以 `V3S;1836;` 开头。
-3. **测试导出**：点「导出统计数据到日志」→ debug.log 里应多出同样 1 行；运行 `export_stats.py` 应生成只有 1836 一行的表格。
+2. **立刻测试**：开局点「记录本年度统计数据」→ 应弹出事件「本年度统计已记录」；打开 `logs\debug.log` 搜索 `V3S;` → 应出现 1 行，以 `V3S;1836;` 开头。
+3. **测试导出**：点「导出统计数据到日志」→ 应弹出事件「统计数据已导出到日志」（写明文件位置与后续步骤）；debug.log 里应多出同样 1 行；运行 `tools\export_stats.bat` 应生成只有 1836 一行的表格。
 4. **等年份**：过到 1837 年 1 月 1 日后再导出，应有两行（1836、1837）；到 1840 年就是 1836–1840 五行。
 5. **如果某列是 0 / 导出为空 / 决议不显示**：打开 `logs\error.log` 搜索 `v3s` 或 `V3S`，把相关行发我，我来改。
 

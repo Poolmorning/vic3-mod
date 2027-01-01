@@ -87,12 +87,36 @@ COLUMN_WIDTHS = {
 PERCENT_COLS = (3, 8, 9)  # 0-based index into the numbers list: lit, rad, loy
 
 
+def documents_dirs() -> list[Path]:
+    """Windows' real Documents folder, which users often move off C:\\Users."""
+    dirs: list[Path] = []
+    if os.name == "nt":
+        try:
+            import winreg
+
+            key = r"Software\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders"
+            with winreg.OpenKey(winreg.HKEY_CURRENT_USER, key) as k:
+                raw, _ = winreg.QueryValueEx(k, "Personal")
+                dirs.append(Path(os.path.expandvars(raw)))
+        except OSError:
+            pass
+    home = Path.home()
+    dirs += [
+        home / "Documents",
+        home / "OneDrive" / "Documents",
+        home / "OneDrive" / "文档",
+    ]
+    if os.environ.get("OneDrive"):
+        dirs.append(Path(os.environ["OneDrive"]) / "Documents")
+    return dirs
+
+
 def log_candidates() -> list[Path]:
     """Plausible debug.log locations, most likely first."""
     home = Path.home()
     cands: list[Path] = []
-    for base in (home / "Documents", home / "OneDrive" / "Documents"):
-        cands.append(base / "Paradox Interactive" / "Victoria 3" / "logs" / "debug.log")
+    for docs in documents_dirs():
+        cands.append(docs / "Paradox Interactive" / "Victoria 3" / "logs" / "debug.log")
     userprofile = os.environ.get("USERPROFILE")
     if userprofile:
         cands.append(

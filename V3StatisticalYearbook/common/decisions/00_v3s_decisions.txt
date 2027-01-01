@@ -4,14 +4,20 @@
 v3s_record_now_decision = {
 	is_shown = { is_ai = no }
 	possible = { always = yes }
-	when_taken = { v3s_record_yearly_if_missing = yes }
-	ai_chance = { base = 0 }
+	when_taken = {
+		v3s_record_yearly_if_missing = yes
+		trigger_event = { id = v3s.2 popup = yes }
+	}
+	ai_chance = { value = 0 }
 }
 
 # Dump every recorded year to logs/debug.log.
 v3s_export_stats_decision = {
 	is_shown = { is_ai = no }
 	possible = { always = yes }
-	when_taken = { v3s_export_stats = yes }
-	ai_chance = { base = 0 }
+	when_taken = {
+		v3s_export_stats = yes
+		trigger_event = { id = v3s.1 popup = yes }
+	}
+	ai_chance = { value = 0 }
 }

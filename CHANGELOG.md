@@ -1,5 +1,26 @@
 # 更新日志
 
+## 0.2 — 2027-01-01
+
+### 新增
+
+- 两个决议执行后都会弹出事件提示：
+  - 「导出统计数据到日志」→ 弹窗说明数据写在 `文档\Paradox Interactive\Victoria 3\logs\debug.log`
+    （每行以 `V3S;` 开头），以及如何用 `tools\export_stats.bat` 生成 `v3_stats_export.xlsx`。
+  - 「记录本年度统计数据」→ 弹窗确认本年快照已保存（已有记录不覆盖）。
+- 发布包 `V3StatisticalYearbook-0.2.zip` 现在同时附带 `tools/` 导出脚本和 README。
+
+### 修复
+
+- 决议 `ai_chance` 由 `base = 0` 改为 1.15 的 `value = 0`。旧写法在 1.15.3 报
+  `Unexpected token: base`，导致两条决议整块解析失败、游戏内看不到决议（也连带让
+  `v3s_export_stats` 变成未使用脚本效果，触发大量「变量已设置但从未使用」警告）。
+- `tools/export_stats.py` 默认查找 `debug.log` 时改为读取 Windows 注册表里的真实「文档」
+  路径（本机文档被重定向到 `D:\Documents`，旧逻辑只在 `C:\Users\<用户>\Documents`
+  与 OneDrive 下找，自动定位会失败）。
+- `metadata.json` 的 `supported_game_version` 由 `1.13.*` 更新为 `1.15.*`（当前游戏 1.15.3），
+  README 同步更新。
+
 ## 0.1 — 2026-12-31
 
 首个可用版本，定名 **V3 统计年鉴（V3 Statistical Yearbook）**。

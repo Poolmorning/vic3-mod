@@ -1,0 +1,41 @@
+﻿namespace = v3s
+
+# Fired by the "Export Statistics to Log" decision: tells the player where the data was written.
+v3s.1 = {
+	type = country_event
+	placement = root
+
+	title = v3s.1.t
+	desc = v3s.1.d
+
+	duration = 3
+
+	event_image = { video = "europenorthamerica_springtime_of_nations" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	option = {
+		name = v3s.1.a
+		default_option = yes
+	}
+}
+
+# Fired by the "Record This Year's Statistics" decision: confirms the snapshot.
+v3s.2 = {
+	type = country_event
+	placement = root
+
+	title = v3s.2.t
+	desc = v3s.2.d
+
+	duration = 3
+
+	event_image = { video = "europenorthamerica_springtime_of_nations" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	option = {
+		name = v3s.2.a
+		default_option = yes
+	}
+}
