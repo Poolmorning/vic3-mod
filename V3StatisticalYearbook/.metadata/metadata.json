@@ -1,7 +1,7 @@
 {
   "name": "V3 Statistical Yearbook",
   "id": "com.poolmorning.v3statrecorder",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "game_id": "victoria3",
   "supported_game_version": "1.15.*",
   "short_description": "Records GDP, population, literacy and more for the player country every 1 January, and exports the full yearly history (1836 onward) to logs/debug.log for Excel.",

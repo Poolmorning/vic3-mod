@@ -79,7 +79,7 @@ V3S;1836;12345678;4.5;21000000;0.412;12.3;55;120;-150000;0.121;0.084;0.0;42;60;1
 ### 4. 生成 Excel
 
 双击 mod 文件夹里的 `tools\export_stats.bat`（完整路径：`文档\Paradox Interactive\Victoria 3\mod\V3StatisticalYearbook\tools\export_stats.bat`；也可以在 mod 文件夹里运行 `python tools\export_stats.py`）。
-脚本会自动找到「文档」目录里的 `debug.log`（支持文档文件夹被重定向到 D 盘等情况），在 mod 文件夹的 `tools` 目录生成：
+脚本会自动找到「文档」目录里的 `debug.log`（支持文档文件夹被重定向到 D 盘等情况），在 mod 文件夹的 `tools` 目录生成并在运行结束后自动打开 Excel：
 
 - `v3_stats_export.xlsx` —— 第一个工作表「年度数据」，第二个「走势图」（GDP、人均GDP、人口、识字率、平均生活水平 5 张折线图）
 - `v3_stats_export.csv` —— 纯文本备份，Excel 也能直接打开

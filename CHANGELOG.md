@@ -1,5 +1,16 @@
 # 更新日志
 
+## 0.2.2 — 2027-01-01
+
+### 改进
+
+- `tools/export_stats.bat` 一键化：自动选择 `py -3` / `python`，读不到日志或没有记录时给出中文提示并停住；
+  成功后**自动用 Excel/WPS 打开** mod 文件夹 `tools/` 下的 `v3_stats_export.xlsx`（不需要自己去找文件）。
+- 导出事件文案更明确：直接说明「记录文档」就是 `文档\Paradox Interactive\Victoria 3\logs\debug.log`
+  （文档在 D 盘时是 `D://Documents//Paradox Interactive\Victoria 3\logs\debug.log`），
+  以及双击 mod 文件夹里的 `tools\export_stats.bat` 会自动生成并打开 Excel。
+- 版本号 0.2.2。
+
 ## 0.2.1 — 2027-01-01
 
 ### 调整
