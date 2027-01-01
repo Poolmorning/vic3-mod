@@ -12,6 +12,14 @@ Columns after the year, in order:
     rank;pr;gdp;fgdp;pop;gdppc;sol;lit;rad;loy;fin;bld;country_name
 (GDP growth is computed from GDP when building the workbook.)
 
+Each click of the export decision first writes a batch marker line:
+    V3SB;<in-game date>
+and then the V3S; year lines of that export. By default this script reads only
+the LAST batch, so reloading an older save and exporting again cannot mix two
+saves together. Use --batch merge for the old "last line per year" behaviour.
+A timestamped copy of every generated workbook is kept next to it unless
+--no-archive is given.
+
 Older layouts in the same log are still understood:
     v0.3.0: 15 numeric columns (gdp;gdppc;pop;lit;sol;leg;pr;rad;loy;inf;army;bld;fin;rank;fgdp)
     v0.2.x: 14 numeric columns (gdp;gdppc;pop;lit;sol;leg;pr;gold;rad;loy;inf;tech;army;bld)
@@ -29,12 +37,15 @@ from __future__ import annotations
 
 import argparse
 import csv
+import datetime
 import os
 import re
+import shutil
 import sys
 from pathlib import Path
 
 MARKER = "V3S;"
+BATCH_MARKER = "V3SB;"
 NUM_FIELDS = 12
 FIELD_KEYS = ["rank", "pr", "gdp", "fgdp", "pop", "gdppc", "sol", "lit", "rad", "loy", "fin", "bld"]
 DECIMALS = [0, 0, 0, 0, 0, 1, 1, 3, 3, 3, 0, 0]
@@ -234,45 +245,72 @@ def parse_number(text: str):
     return -v if neg else v
 
 
-def parse_log(path: Path) -> dict[int, dict]:
-    """Return {year: {"values": [12 floats], "name": str}} taking the LAST line per year."""
-    records: dict[int, dict] = {}
+def parse_record_line(line: str):
+    """Parse one V3S; year line -> (year, {"values": [...], "name": str}) or None."""
+    i = line.find(MARKER)
+    if i < 0:
+        return None
+    tokens = line[i:].rstrip("\r\n").split(";")
+    if len(tokens) < 4:
+        return None
+    year_tok = tokens[1].strip()
+    if not re.fullmatch(r"\d{4}", year_tok):
+        return None
+    # count leading numeric fields after the year (country names are not numeric)
+    nums = []
+    for t in tokens[2:]:
+        v = parse_number(t)
+        if v is None:
+            break
+        nums.append(v)
+    n = len(nums)
+    if n == NUM_FIELDS:
+        values = nums
+    elif n == 15:  # v0.3.0 layout
+        values = [None] * NUM_FIELDS
+        for new_i, src_i in MAP_V030.items():
+            values[new_i] = nums[src_i]
+    elif n == 14:  # v0.2.x layout
+        values = [None] * NUM_FIELDS
+        for new_i, src_i in MAP_V02.items():
+            values[new_i] = nums[src_i]
+    else:
+        return None
+    if values[2] is None:  # GDP missing
+        return None
+    name = ";".join(tokens[2 + n :]).strip()
+    return int(year_tok), {"values": values, "name": name}
+
+
+def parse_log(path: Path):
+    """Read debug.log into export batches.
+
+    Returns (batches, legacy):
+      batches: list of {"label": str, "records": {year: {...}}} in file order.
+               Every V3SB;<info> line starts a new batch.
+      legacy:  V3S; records that were not inside any batch (old mod versions,
+               or lines written before the first batch marker).
+    """
+    batches: list[dict] = []
+    legacy: dict[int, dict] = {}
+    current = None
     with open(path, "r", encoding="utf-8-sig", errors="replace") as f:
         for line in f:
-            i = line.find(MARKER)
-            if i < 0:
+            if BATCH_MARKER in line:
+                j = line.find(BATCH_MARKER)
+                label = line[j + len(BATCH_MARKER):].rstrip("\r\n").strip()
+                current = {"label": label, "records": {}}
+                batches.append(current)
                 continue
-            tokens = line[i:].rstrip("\r\n").split(";")
-            if len(tokens) < 4:
+            rec = parse_record_line(line)
+            if rec is None:
                 continue
-            year_tok = tokens[1].strip()
-            if not re.fullmatch(r"\d{4}", year_tok):
-                continue
-            # count leading numeric fields after the year (country names are not numeric)
-            nums = []
-            for t in tokens[2:]:
-                v = parse_number(t)
-                if v is None:
-                    break
-                nums.append(v)
-            n = len(nums)
-            if n == NUM_FIELDS:
-                values = nums
-            elif n == 15:  # v0.3.0 layout
-                values = [None] * NUM_FIELDS
-                for new_i, src_i in MAP_V030.items():
-                    values[new_i] = nums[src_i]
-            elif n == 14:  # v0.2.x layout
-                values = [None] * NUM_FIELDS
-                for new_i, src_i in MAP_V02.items():
-                    values[new_i] = nums[src_i]
+            year, data = rec
+            if current is not None:
+                current["records"][year] = data
             else:
-                continue
-            if values[2] is None:  # GDP missing
-                continue
-            name = ";".join(tokens[2 + n :]).strip()
-            records[int(year_tok)] = {"values": values, "name": name}
-    return records
+                legacy[year] = data
+    return batches, legacy
 
 
 def normalize(values: list) -> list:
@@ -443,6 +481,17 @@ def write_xlsx(records: dict, growth: dict, path: Path) -> bool:
     return True
 
 
+def archive_path_for(path: Path) -> Path:
+    """A unique timestamped sibling path for keeping a history copy of the workbook."""
+    stamp = datetime.datetime.now().strftime("%Y%m%d-%H%M%S")
+    cand = path.with_name(f"{path.stem}_{stamp}{path.suffix}")
+    n = 2
+    while cand.exists():
+        cand = path.with_name(f"{path.stem}_{stamp}-{n}{path.suffix}")
+        n += 1
+    return cand
+
+
 def main() -> int:
     here = Path(__file__).resolve().parent
     ap = argparse.ArgumentParser(
@@ -451,6 +500,13 @@ def main() -> int:
     ap.add_argument("--log", help="debug.log 的完整路径（默认自动在文档目录里找）")
     ap.add_argument("--out", default=str(here / "v3_stats_export.xlsx"), help="输出的 xlsx 路径")
     ap.add_argument("--csv", default=str(here / "v3_stats_export.csv"), help="输出的 csv 路径")
+    ap.add_argument(
+        "--batch",
+        choices=("latest", "merge"),
+        default="latest",
+        help="latest（默认）：只读最后一次导出批次，避免多个存档混在一起；merge：合并所有批次（每年取最后出现的记录）",
+    )
+    ap.add_argument("--no-archive", action="store_true", help="不另存带时间戳的历史 Excel 副本（默认会保留）")
     args = ap.parse_args()
 
     if args.log:
@@ -473,12 +529,28 @@ def main() -> int:
         log_path = cands[0]
         print(f"[信息] 使用日志：{log_path}")
 
-    records = parse_log(log_path)
+    batches, legacy = parse_log(log_path)
+    if batches:
+        if args.batch == "merge":
+            records = dict(legacy)
+            for b in batches:
+                records.update(b["records"])
+            print(f"[信息] 合并 {len(batches)} 个导出批次（--batch merge：同一年份以最后出现的记录为准）")
+        else:
+            last = batches[-1]
+            records = dict(last["records"])
+            label = f"（{last['label']}）" if last.get("label") else ""
+            print(f"[信息] 使用最后一次导出批次{label}：共发现 {len(batches)} 个批次，已忽略之前 {len(batches) - 1} 个")
+    else:
+        records = dict(legacy)
+        if records:
+            print("[信息] 日志里没有批次标记（旧版 mod 写入或旧日志行），按每年最后一条 V3S; 行读取")
     if not records:
+        extra = "\n  注意：日志里有批次标记，但最后一次导出没有写入任何年份记录；请在游戏里重新点一次「导出统计数据到日志」。" if batches else ""
         print(
-            "[错误] 在日志里没有找到 V3S; 开头的导出行。\n"
+            "[错误] 在日志里没有找到可用的 V3S; 导出行。\n"
             "  请在游戏内打开「日志」窗口 → 「决议」标签（默认 F12）→ 点击「导出统计数据到日志」，\n"
-            "  然后重新运行本脚本。若仍为空，请确认 mod 已启用、且游戏是以正常方式写入日志。",
+            "  然后重新运行本脚本。若仍为空，请确认 mod 已启用、且游戏是以正常方式写入日志。" + extra,
             file=sys.stderr,
         )
         return 3
@@ -496,6 +568,13 @@ def main() -> int:
     xlsx_path.parent.mkdir(parents=True, exist_ok=True)
     if write_xlsx(records, growth, xlsx_path):
         print(f"[完成] Excel 已写入：{xlsx_path}")
+        if not args.no_archive:
+            archive = archive_path_for(xlsx_path)
+            try:
+                shutil.copy2(xlsx_path, archive)
+                print(f"[完成] 已保留历史副本：{archive}")
+            except OSError as exc:
+                print(f"[提示] 历史副本保存失败：{exc}")
     else:
         print(
             "[提示] 未安装 openpyxl，跳过 xlsx，只生成了 CSV。\n"

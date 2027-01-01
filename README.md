@@ -1,6 +1,6 @@
 # V3 统计年鉴（V3 Statistical Yearbook）
 
-> 当前版本 **v0.3.2** ｜ [下载发布包](https://github.com/Poolmorning/vic3-mod/releases/tag/v0.3.2) ｜ [更新日志](CHANGELOG.md)
+> 当前版本 **v0.3.3** ｜ [下载发布包](https://github.com/Poolmorning/vic3-mod/releases/tag/v0.3.3) ｜ [更新日志](CHANGELOG.md)
 
 一个维多利亚 3 mod：**每年 1 月 1 日自动记录玩家国家的 GDP、人口、识字率等 12 项指标**，
 在游戏内点一次决议即可把 1836 年以来的全部年度数据写到日志，再用附带脚本一键生成 Excel。
@@ -90,12 +90,21 @@ V3S;1836;12345678;4.5;21000000;0.412;12.3;55;120;-150000;0.121;0.084;0.0;42;60;1
 其他用法：
 
 ```bash
-python V3StatisticalYearbook/tools/export_stats.py --log "D:\Documents\Paradox Interactive\Victoria 3\logs\debug.log"
+python V3StatisticalYearbook/tools/export_stats.py --log "<文档>\Paradox Interactive\Victoria 3\logs\debug.log"
 python V3StatisticalYearbook/tools/export_stats.py --out "D:\我的表格\普鲁士统计.xlsx"
+python V3StatisticalYearbook/tools/export_stats.py --batch merge   # 旧行为：合并日志里所有批次（每年取最后一条）
+python V3StatisticalYearbook/tools/export_stats.py --no-archive    # 不另存带时间戳的历史 Excel 副本
 ```
 
 > 生成 xlsx 需要 `openpyxl`（`pip install openpyxl`）。没装的话脚本仍会输出 CSV，并提示安装。
-> 每次导出都会把 debug.log 里**每个年份的最后一条** `V3S;` 记录取出来，所以多次点击导出决议、读不同存档都没问题。
+>
+> **多次读档 / 多次导出不会混档**：每次点「导出统计数据到日志」时，mod 会先往 `debug.log` 写一行批次标记
+> `V3SB;<游戏内日期>`，再写这一批的 `V3S;` 数据行。脚本默认**只读取最后一次导出批次**（会打印用了哪个日期批次、忽略了多少旧批次），
+> 所以先导出存档 A、再读档 B 导出，表格里只会是 B 的那一份，不会拿 B 的 1836–1838 拼 A 的 1839–1840。
+> 旧版 mod 写出的没有批次标记的日志仍按“每年最后一条”兼容读取。
+>
+> **历史文件不会被覆盖**：每次成功生成 Excel，除更新最新的 `v3_stats_export.xlsx` 外，还会自动另存一份带时间戳的副本
+> `v3_stats_export_YYYYMMDD-HHMMSS.xlsx`（CSV 只保留最新一份）。想清理历史副本时手动删掉带日期的 xlsx 即可。
 
 ## 记录的数据（共 12 项，Excel 共 17 列）
 
@@ -141,7 +150,9 @@ python V3StatisticalYearbook/tools/export_stats.py --out "D:\我的表格\普鲁
 - 只记录**玩家操控的国家**；若中途换国家，之前的记录留在旧国家上，新国家从当年开始记。
 - 时间范围 1836–1936（游戏结束年）。之后年份不会记录。
 - 数据存在国家变量里：每年 12 个变量，100 年最多约 1200 个变量/国家，对存档体积和性能影响很小。
-- `debug.log` 是游戏的调试日志，会同时包含其他内容；脚本只认 `V3S;` 行，互不影响。
+- `debug.log` 是游戏的调试日志，会同时包含其他内容；脚本只认 `V3SB;` 批次标记与 `V3S;` 数据行，互不影响。重启游戏后 `debug.log` 会被轮转为 `debug.1.log`，当前日志只保留本次运行的导出，重新进存档点一次导出即可。
+- 同一次游戏运行里多次导出不同存档：默认只取**最后一次导出**；想合并对比用 `--batch merge`（同一年份后者覆盖前者，可能混档）。
+- 读档重过 1 月 1 日时，该存档里那一年的自动快照会被新时间线覆盖（存档变量本身按“总是覆盖”策略；手动记录是“已有则不覆盖”）。
 - 若你的 `debug.log` 里完全没有内容：用 `-debug_mode` 启动参数进一次游戏再试。
 - 依赖游戏版本里的脚本名（`gdp`、`literacy_rate`、`total_population` 等）。若游戏大版本更新后某列恒为 0，多半是名字改了，对照 `error.log` 修一下 `00_v3s_record_effects.txt` 里那一行即可。
 
