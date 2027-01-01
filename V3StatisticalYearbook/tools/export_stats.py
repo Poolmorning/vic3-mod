@@ -10,10 +10,10 @@ with "V3S;" and looks like:
 
 Run this script after clicking the export decision:
 
-    python export_stats.py
-    python export_stats.py --log "D:/Documents/Paradox Interactive/Victoria 3/logs/debug.log"
+    python tools/export_stats.py                      (from the mod folder)
+    python tools/export_stats.py --log "D:/Documents/Paradox Interactive/Victoria 3/logs/debug.log"
 
-It produces (next to this script, unless --out / --csv are given):
+It produces (in this tools folder, unless --out / --csv are given):
     v3_stats_export.xlsx   (needs openpyxl; falls back to CSV only if missing)
     v3_stats_export.csv
 """

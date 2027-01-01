@@ -1,6 +1,6 @@
 # V3 统计年鉴（V3 Statistical Yearbook）
 
-> 当前版本 **v0.2** ｜ [下载发布包](https://github.com/Poolmorning/vic3-mod/releases/tag/v0.2) ｜ [更新日志](CHANGELOG.md)
+> 当前版本 **v0.2.1** ｜ [下载发布包](https://github.com/Poolmorning/vic3-mod/releases/tag/v0.2.1) ｜ [更新日志](CHANGELOG.md)
 
 一个维多利亚 3 mod：**每年 1 月 1 日自动记录玩家国家的 GDP、人口、识字率等 14 项指标**，
 在游戏内点一次决议即可把 1836 年以来的全部年度数据写到日志，再用附带脚本一键生成 Excel。
@@ -13,7 +13,7 @@
 
 ```
 vic3-mod/
-├─ V3StatisticalYearbook/                     ← 整个文件夹复制到 mod 目录
+├─ V3StatisticalYearbook/                     ← 整个文件夹复制到 mod 目录（工具也在里面）
 │  ├─ .metadata/metadata.json
 │  ├─ common/
 │  │  ├─ on_actions/00_v3s_on_actions.txt          # 挂到每年 1 月 1 日的国家脉冲
@@ -22,12 +22,12 @@ vic3-mod/
 │  │  ├─ script_values/00_v3s_script_values.txt     # 人均 GDP 计算
 │  │  └─ decisions/00_v3s_decisions.txt             # 两个决议（执行后触发提示事件）
 │  ├─ events/00_v3s_events.txt                     # 提示事件：告诉玩家数据写到了哪里
-│  └─ localization/
-│     ├─ english/00_v3s_l_english.yml
-│     └─ simp_chinese/00_v3s_l_simp_chinese.yml
-├─ tools/
-│  ├─ export_stats.py                  # debug.log → Excel / CSV
-│  └─ export_stats.bat                 # Windows 双击运行
+│  ├─ localization/
+│  │  ├─ english/00_v3s_l_english.yml
+│  │  └─ simp_chinese/00_v3s_l_simp_chinese.yml
+│  └─ tools/
+│     ├─ export_stats.py               # debug.log → Excel / CSV
+│     └─ export_stats.bat              # Windows 双击运行
 ├─ sample/                             # 用模拟数据跑出来的示例输出（看效果用，非真实游戏数据）
 │  ├─ sample_output.xlsx
 │  ├─ sample_output.csv
@@ -37,7 +37,7 @@ vic3-mod/
 
 ## 安装
 
-> 下载的发布包解压后包含 `V3StatisticalYearbook/`（mod 本体）、`tools/`（Excel 导出脚本）和本说明。
+> 下载的发布包解压后只有一个 `V3StatisticalYearbook/` 文件夹（mod 本体和 Excel 导出工具都在里面）和本说明。
 
 1. 把 `V3StatisticalYearbook` 文件夹复制到：
    `文档\Paradox Interactive\Victoria 3\mod\V3StatisticalYearbook`
@@ -78,8 +78,8 @@ V3S;1836;12345678;4.5;21000000;0.412;12.3;55;120;-150000;0.121;0.084;0.0;42;60;1
 
 ### 4. 生成 Excel
 
-在解压出来的发布包里双击 `tools\export_stats.bat`（或命令行 `python tools\export_stats.py`）。
-脚本会自动找到「文档」目录里的 `debug.log`（支持文档文件夹被重定向到 D 盘等情况），在 `tools` 目录生成：
+双击 mod 文件夹里的 `tools\export_stats.bat`（完整路径：`文档\Paradox Interactive\Victoria 3\mod\V3StatisticalYearbook\tools\export_stats.bat`；也可以在 mod 文件夹里运行 `python tools\export_stats.py`）。
+脚本会自动找到「文档」目录里的 `debug.log`（支持文档文件夹被重定向到 D 盘等情况），在 mod 文件夹的 `tools` 目录生成：
 
 - `v3_stats_export.xlsx` —— 第一个工作表「年度数据」，第二个「走势图」（GDP、人均GDP、人口、识字率、平均生活水平 5 张折线图）
 - `v3_stats_export.csv` —— 纯文本备份，Excel 也能直接打开
@@ -87,8 +87,8 @@ V3S;1836;12345678;4.5;21000000;0.412;12.3;55;120;-150000;0.121;0.084;0.0;42;60;1
 其他用法：
 
 ```bash
-python tools/export_stats.py --log "D:\Documents\Paradox Interactive\Victoria 3\logs\debug.log"
-python tools/export_stats.py --out "D:\我的表格\普鲁士统计.xlsx"
+python V3StatisticalYearbook/tools/export_stats.py --log "D:\Documents\Paradox Interactive\Victoria 3\logs\debug.log"
+python V3StatisticalYearbook/tools/export_stats.py --out "D:\我的表格\普鲁士统计.xlsx"
 ```
 
 > 生成 xlsx 需要 `openpyxl`（`pip install openpyxl`）。没装的话脚本仍会输出 CSV，并提示安装。
@@ -119,7 +119,7 @@ python tools/export_stats.py --out "D:\我的表格\普鲁士统计.xlsx"
 
 1. **进游戏看决议**：日志窗口（F12）→ 决议 → 应能看到「记录本年度统计数据」和「导出统计数据到日志」两条。
 2. **立刻测试**：开局点「记录本年度统计数据」→ 应弹出事件「本年度统计已记录」；打开 `logs\debug.log` 搜索 `V3S;` → 应出现 1 行，以 `V3S;1836;` 开头。
-3. **测试导出**：点「导出统计数据到日志」→ 应弹出事件「统计数据已导出到日志」（写明文件位置与后续步骤）；debug.log 里应多出同样 1 行；运行 `tools\export_stats.bat` 应生成只有 1836 一行的表格。
+3. **测试导出**：点「导出统计数据到日志」→ 应弹出事件「统计数据已导出到日志」（写明文件位置与后续步骤）；debug.log 里应多出同样 1 行；双击 mod 文件夹里的 `tools\export_stats.bat` 应生成只有 1836 一行的表格。
 4. **等年份**：过到 1837 年 1 月 1 日后再导出，应有两行（1836、1837）；到 1840 年就是 1836–1840 五行。
 5. **如果某列是 0 / 导出为空 / 决议不显示**：打开 `logs\error.log` 搜索 `v3s` 或 `V3S`，把相关行发我，我来改。
 
@@ -138,7 +138,7 @@ python tools/export_stats.py --out "D:\我的表格\普鲁士统计.xlsx"
   `set_variable = { name = v3s_新代号_$YEAR$ value = 取值名 }`；
   在 `00_v3s_export_effects.txt` 每一年的行里相应位置加
   `[THIS.GetCountry.MakeScope.Var('v3s_新代号_1836').GetValue|0]`；
-  再在 `tools/export_stats.py` 的 `HEADERS` / `DECIMALS` 里补一列。
+  再在 `V3StatisticalYearbook/tools/export_stats.py` 的 `HEADERS` / `DECIMALS` 里补一列。
   （改起来嫌麻烦的话也可以直接让我加。）
 - **改成记录所有国家**：不推荐——每年每国 14 个变量会产生数万个变量，明显拖慢游戏且存档膨胀。
   如果你确实需要，可以改成"只记录玩家 + 列强"，跟我说需求即可。

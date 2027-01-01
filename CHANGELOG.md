@@ -1,5 +1,16 @@
 # 更新日志
 
+## 0.2.1 — 2027-01-01
+
+### 调整
+
+- 把导出工具移进 mod 文件夹：`tools/` → `V3StatisticalYearbook/tools/`。现在把
+  `V3StatisticalYearbook` 复制到 mod 目录后，导出脚本就在 mod 文件夹里，不再散落在外面；
+  发布包解压后只有这一个 mod 文件夹（外加 README）。
+- 事件提示同步改为「打开 mod 文件夹，双击里面的 `tools\export_stats.bat`」，
+  导出结果 `v3_stats_export.xlsx` / `v3_stats_export.csv` 生成在 mod 文件夹的 `tools` 目录下。
+- 版本号 0.2.1。
+
 ## 0.2 — 2027-01-01
 
 ### 新增
