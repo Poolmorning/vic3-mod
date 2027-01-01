@@ -4,13 +4,17 @@
 
 The mod writes one line per recorded year into Victoria 3's logs/debug.log when
 you take the "Export Statistics to Log" decision in game. Each such line starts
-with "V3S;" and looks like (v0.3 format, 15 numeric columns):
+with "V3S;" and looks like (v0.3.1 format, 12 numeric columns):
 
-    V3S;1836;22690829;0.6;34586675;0.484;11.1;61;428;0.0;0.0;0.0;51;187;1923;4;12;550000;France
+    V3S;1836;5;428;22690829;550000;34586675;0.6;11.1;0.484;0.0;0.0;12;1923;France
 
 Columns after the year, in order:
-    gdp;gdppc;pop;lit;sol;leg;pr;rad;loy;inf;army;bld;fin;rank;fgdp;country_name
-Lines written by older versions (14 numeric columns) are still understood.
+    rank;pr;gdp;fgdp;pop;gdppc;sol;lit;rad;loy;fin;bld;country_name
+(GDP growth is computed from GDP when building the workbook.)
+
+Older layouts in the same log are still understood:
+    v0.3.0: 15 numeric columns (gdp;gdppc;pop;lit;sol;leg;pr;rad;loy;inf;army;bld;fin;rank;fgdp)
+    v0.2.x: 14 numeric columns (gdp;gdppc;pop;lit;sol;leg;pr;gold;rad;loy;inf;tech;army;bld)
 
 Run this script after clicking the export decision:
 
@@ -31,117 +35,102 @@ import sys
 from pathlib import Path
 
 MARKER = "V3S;"
-NUM_FIELDS = 15
-FIELD_KEYS = ["gdp", "gdppc", "pop", "lit", "sol", "leg", "pr", "rad", "loy", "inf", "army", "bld", "fin", "rank", "fgdp"]
-# old 14-column layout -> new index (gold and techs were dropped)
-OLD_TO_NEW = {0: 0, 1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 8: 7, 9: 8, 10: 9, 12: 10, 13: 11}
-DECIMALS = [0, 1, 0, 3, 1, 0, 0, 3, 3, 1, 0, 0, 0, 0, 0]
+NUM_FIELDS = 12
+FIELD_KEYS = ["rank", "pr", "gdp", "fgdp", "pop", "gdppc", "sol", "lit", "rad", "loy", "fin", "bld"]
+DECIMALS = [0, 0, 0, 0, 0, 1, 1, 3, 3, 3, 0, 0]
 
-# main sheet: 18 columns
+# layout index maps: new index -> index in that layout's numeric list
+MAP_V030 = {0: 13, 1: 6, 2: 0, 3: 14, 4: 2, 5: 1, 6: 4, 7: 3, 8: 7, 9: 8, 10: 12, 11: 11}
+MAP_V02 = {1: 6, 2: 0, 4: 2, 5: 1, 6: 4, 7: 3, 8: 8, 9: 9, 11: 13}
+
 HEADERS = [
     "年份",
+    "国家排名",
+    "威望",
     "GDP",
     "GDP增速",
-    "人均GDP",
+    "国外GDP",
     "人口",
+    "人均GDP",
+    "生活水平",
     "识字率",
-    "平均生活水平",
-    "合法性",
-    "威望",
     "激进派比例",
     "忠诚派比例",
-    "恶名",
-    "陆军营数",
-    "建筑等级",
     "金融区+公司总部等级",
-    "国家排名",
-    "国外GDP",
+    "建筑等级",
     "国家",
 ]
-# raw sheet: numeric values only
 RAW_HEADERS = [
     "年份",
-    "GDP",
-    "人均GDP",
-    "人口",
-    "识字率",
-    "平均生活水平",
-    "合法性",
+    "国家排名",
     "威望",
+    "GDP",
+    "国外GDP",
+    "人口",
+    "人均GDP",
+    "生活水平",
+    "识字率",
     "激进派比例",
     "忠诚派比例",
-    "恶名",
-    "陆军营数",
-    "建筑等级",
     "金融区+公司总部等级",
-    "国家排名",
-    "国外GDP",
+    "建筑等级",
     "国家",
 ]
-# indexes into the 15-value list that are shown as K/M/B text on the main sheet
-DISPLAY_KMB_IDX = (0, 2, 14)  # gdp, pop, foreign-owned GDP
-# percent-style columns in the values list (lit, radical, loyalist)
-PERCENT_COLS = (3, 7, 8)
+# indexes into the 12-value list shown as K/M/B text on the main sheet
+DISPLAY_KMB_IDX = (2, 3, 4)  # gdp, foreign-owned GDP, pop
+# percent-style columns in the 12-value list (lit, radical, loyalist)
+PERCENT_COLS = (7, 8, 9)
 
 NUMBER_FORMATS = {
-    3: "0.0%",      # GDP增速
-    4: "#,##0.0",   # 人均GDP
-    6: "0.0%",      # 识字率
-    7: "0.0",       # 平均生活水平
-    8: "0",         # 合法性
-    9: "0",         # 威望
+    2: '"#"0',      # 国家排名
+    3: "0",         # 威望
+    5: "0.0%",      # GDP增速
+    8: "#,##0.0",   # 人均GDP
+    9: "0.0",       # 生活水平
+    10: "0.0%",     # 识字率
+    11: "0.0%",     # 激进派比例
+    12: "0.0%",     # 忠诚派比例
+    13: "0",        # 金融区+公司总部等级
+    14: "0",        # 建筑等级
+}
+RAW_FORMATS = {
+    2: '"#"0',      # 国家排名
+    3: "0",         # 威望
+    4: "#,##0",     # GDP
+    5: "#,##0",     # 国外GDP
+    6: "#,##0",     # 人口
+    7: "#,##0.0",   # 人均GDP
+    8: "0.0",       # 生活水平
+    9: "0.0%",      # 识字率
     10: "0.0%",     # 激进派比例
     11: "0.0%",     # 忠诚派比例
-    12: "0.0",      # 恶名
-    13: "0",        # 陆军营数
-    14: "0",        # 建筑等级
-    15: "0",        # 金融区+公司总部等级
-    16: '"#"0',     # 国家排名 -> #1
-}
-# raw sheet: col 2..16 are the 15 numeric values
-RAW_FORMATS = {
-    2: "#,##0",     # GDP
-    3: "#,##0.0",   # 人均GDP
-    4: "#,##0",     # 人口
-    5: "0.0%",      # 识字率
-    6: "0.0",       # 平均生活水平
-    7: "0",         # 合法性
-    8: "0",         # 威望
-    9: "0.0%",      # 激进派比例
-    10: "0.0%",     # 忠诚派比例
-    11: "0.0",      # 恶名
-    12: "#,##0",    # 陆军营数
+    12: "#,##0",    # 金融区+公司总部等级
     13: "#,##0",    # 建筑等级
-    14: "#,##0",    # 金融区+公司总部等级
-    15: '"#"0',     # 国家排名
-    16: "#,##0",    # 国外GDP
 }
 COLUMN_WIDTHS = {
     1: 8,
-    2: 12,
-    3: 10,
+    2: 10,
+    3: 8,
     4: 12,
-    5: 12,
-    6: 10,
+    5: 10,
+    6: 12,
     7: 12,
-    8: 8,
-    9: 8,
-    10: 11,
+    8: 12,
+    9: 10,
+    10: 10,
     11: 11,
-    12: 8,
-    13: 10,
+    12: 11,
+    13: 20,
     14: 10,
-    15: 20,
-    16: 10,
-    17: 12,
-    18: 22,
+    15: 22,
 }
+# (chart title, column in 原始数据 sheet, anchor on 走势图 sheet)
 CHARTS = [
-    ("GDP", 2, "A1"),
-    ("人均GDP", 3, "A18"),
-    ("人口", 4, "A35"),
-    ("识字率", 5, "A52"),
-    ("平均生活水平", 6, "A69"),
+    ("GDP", 4, "A1"),
+    ("人均GDP", 7, "A18"),
+    ("人口", 6, "A35"),
+    ("识字率", 9, "A52"),
+    ("平均生活水平", 8, "A69"),
 ]
 
 
@@ -239,7 +228,7 @@ def parse_number(text: str):
 
 
 def parse_log(path: Path) -> dict[int, dict]:
-    """Return {year: {"values": [15 floats], "name": str}} taking the LAST line per year."""
+    """Return {year: {"values": [12 floats], "name": str}} taking the LAST line per year."""
     records: dict[int, dict] = {}
     with open(path, "r", encoding="utf-8-sig", errors="replace") as f:
         for line in f:
@@ -247,24 +236,34 @@ def parse_log(path: Path) -> dict[int, dict]:
             if i < 0:
                 continue
             tokens = line[i:].rstrip("\r\n").split(";")
-            if len(tokens) < 17:
+            if len(tokens) < 4:
                 continue
             year_tok = tokens[1].strip()
             if not re.fullmatch(r"\d{4}", year_tok):
                 continue
-            # new format: 15 numeric fields follow the year; old format: 14
-            if len(tokens) >= 18 and parse_number(tokens[16]) is not None:
-                raw = tokens[2:17]
-                name = ";".join(tokens[17:]).strip()
-                values = [parse_number(t) for t in raw]
-            else:
-                old = [parse_number(t) for t in tokens[2:16]]
-                name = ";".join(tokens[16:]).strip()
+            # count leading numeric fields after the year (country names are not numeric)
+            nums = []
+            for t in tokens[2:]:
+                v = parse_number(t)
+                if v is None:
+                    break
+                nums.append(v)
+            n = len(nums)
+            if n == NUM_FIELDS:
+                values = nums
+            elif n == 15:  # v0.3.0 layout
                 values = [None] * NUM_FIELDS
-                for old_i, new_i in OLD_TO_NEW.items():
-                    values[new_i] = old[old_i]
-            if values[0] is None:
+                for new_i, src_i in MAP_V030.items():
+                    values[new_i] = nums[src_i]
+            elif n == 14:  # v0.2.x layout
+                values = [None] * NUM_FIELDS
+                for new_i, src_i in MAP_V02.items():
+                    values[new_i] = nums[src_i]
+            else:
                 continue
+            if values[2] is None:  # GDP missing
+                continue
+            name = ";".join(tokens[2 + n :]).strip()
             records[int(year_tok)] = {"values": values, "name": name}
     return records
 
@@ -285,7 +284,7 @@ def growth_rates(records: dict[int, dict]) -> dict[int, float | None]:
     out: dict[int, float | None] = {}
     prev = None
     for y in sorted(records):
-        g = records[y]["values"][0]
+        g = records[y]["values"][2]
         if prev not in (None, 0) and g is not None:
             out[y] = g / prev - 1.0
         else:
@@ -319,7 +318,8 @@ def write_csv(records: dict, growth: dict, path: Path):
                     cells.append(_plain_cell(v))
             g = growth.get(y)
             growth_cell = "" if g is None else round(g, 4)
-            row = [y, cells[0], growth_cell] + cells[1:] + [rec["name"]]
+            # 年份 国家排名 威望 GDP GDP增速 国外GDP 人口 人均GDP ... 国家
+            row = [y, cells[0], cells[1], cells[2], growth_cell] + cells[3:] + [rec["name"]]
             w.writerow(row)
 
 
@@ -352,35 +352,38 @@ def write_xlsx(records: dict, growth: dict, path: Path) -> bool:
         rec = records[y]
         vals = normalize(rec["values"])
         ws.cell(row=r, column=1, value=y)
-        ws.cell(row=r, column=2, value=format_kmb(vals[0]))            # GDP (K/M/B text)
-        gcell = ws.cell(row=r, column=3, value=growth.get(y))            # GDP增速
-        gcell.number_format = NUMBER_FORMATS[3]
-        for col in range(4, 18):
-            if col == 5:                                                 # 人口 (K/M/B text)
-                ws.cell(row=r, column=col, value=format_kmb(vals[2]))
-            elif col == 17:                                              # 国外GDP (K/M/B text)
-                ws.cell(row=r, column=col, value=format_kmb(vals[14]))
-            else:
-                ws.cell(row=r, column=col, value=vals[col - 3])
+        ws.cell(row=r, column=2, value=vals[0])                          # 国家排名
+        ws.cell(row=r, column=3, value=vals[1])                          # 威望
+        ws.cell(row=r, column=4, value=format_kmb(vals[2]))              # GDP (K/M/B text)
+        gcell = ws.cell(row=r, column=5, value=growth.get(y))            # GDP增速
+        gcell.number_format = NUMBER_FORMATS[5]
+        ws.cell(row=r, column=6, value=format_kmb(vals[3]))              # 国外GDP (K/M/B text)
+        ws.cell(row=r, column=7, value=format_kmb(vals[4]))              # 人口 (K/M/B text)
+        for col in range(8, 15):
+            cell = ws.cell(row=r, column=col, value=vals[col - 3])
+            fmt = NUMBER_FORMATS.get(col)
+            if fmt:
+                cell.number_format = fmt
+        for col in (2, 3):
             fmt = NUMBER_FORMATS.get(col)
             if fmt:
                 ws.cell(row=r, column=col).number_format = fmt
-        ws.cell(row=r, column=18, value=rec["name"])
+        ws.cell(row=r, column=15, value=rec["name"])
 
     last_row = max(2, len(years) + 1)
-    for col in range(1, 19):
+    for col in range(1, 16):
         ws.column_dimensions[get_column_letter(col)].width = COLUMN_WIDTHS.get(col, 12)
-    for row in ws.iter_rows(min_row=1, max_row=last_row, min_col=1, max_col=18):
+    for row in ws.iter_rows(min_row=1, max_row=last_row, min_col=1, max_col=15):
         for cell in row:
             cell.border = border
-            if cell.column == 18:
+            if cell.column == 15:
                 cell.alignment = Alignment(horizontal="center")
-            elif cell.column in (2, 5, 17):
+            elif cell.column in (4, 6, 7):
                 cell.alignment = Alignment(horizontal="right")
             else:
                 cell.alignment = Alignment(horizontal="center" if cell.column == 1 else "right")
     ws.freeze_panes = "A2"
-    ws.auto_filter.ref = f"A1:R{last_row}"
+    ws.auto_filter.ref = f"A1:O{last_row}"
 
     # ---------------- charts sheet + raw numeric sheet
     ws2 = wb.create_sheet("走势图")
@@ -394,14 +397,14 @@ def write_xlsx(records: dict, growth: dict, path: Path) -> bool:
         rec = records[y]
         vals = normalize(rec["values"])
         raw.cell(row=r, column=1, value=y)
-        for col in range(2, 17):
+        for col in range(2, 14):
             c = raw.cell(row=r, column=col, value=vals[col - 2])
             fmt = RAW_FORMATS.get(col)
             if fmt:
                 c.number_format = fmt
-        raw.cell(row=r, column=17, value=rec["name"])
+        raw.cell(row=r, column=14, value=rec["name"])
     raw.freeze_panes = "A2"
-    for col in range(1, 18):
+    for col in range(1, 15):
         raw.column_dimensions[get_column_letter(col)].width = 14
 
     if len(years) >= 2:

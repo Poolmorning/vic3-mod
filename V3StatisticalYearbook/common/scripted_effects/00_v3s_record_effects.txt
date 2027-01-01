@@ -2,18 +2,16 @@
 
 # Root scope: country.
 # $YEAR$ is the four-digit year whose storage slot is written.
+# Stored metrics (12): gdp, gdppc, pop, lit, sol, pr, rad, loy, bld, fin, rank, fgdp
 v3s_record_year = {
 	set_variable = { name = v3s_gdp_$YEAR$ value = gdp }
 	set_variable = { name = v3s_gdppc_$YEAR$ value = v3s_gdppc_value }
 	set_variable = { name = v3s_pop_$YEAR$ value = total_population }
 	set_variable = { name = v3s_lit_$YEAR$ value = literacy_rate }
 	set_variable = { name = v3s_sol_$YEAR$ value = average_sol }
-	set_variable = { name = v3s_leg_$YEAR$ value = legitimacy }
 	set_variable = { name = v3s_pr_$YEAR$ value = prestige }
 	set_variable = { name = v3s_rad_$YEAR$ value = radical_fraction }
 	set_variable = { name = v3s_loy_$YEAR$ value = loyalist_fraction }
-	set_variable = { name = v3s_inf_$YEAR$ value = infamy }
-	set_variable = { name = v3s_army_$YEAR$ value = army_size }
 	set_variable = { name = v3s_bld_$YEAR$ value = building_levels }
 	set_variable = { name = v3s_fin_$YEAR$ value = v3s_fin_levels_value }
 	v3s_record_rank = { YEAR = $YEAR$ }
@@ -452,7 +450,7 @@ v3s_record_yearly = {
 }
 
 # Root scope: country. Same chain, but only writes a year that has no snapshot yet.
-# Used by the manual decision so it cannot overwrite the 1 January snapshot.
+# Uses v3s_fin_<year> as the marker so old saves missing the newer metrics get backfilled once.
 v3s_record_yearly_if_missing = {
 	if = { limit = { year = 1836 NOT = { has_variable = v3s_fin_1836 } } v3s_record_year = { YEAR = 1836 } }
 	else_if = { limit = { year = 1837 NOT = { has_variable = v3s_fin_1837 } } v3s_record_year = { YEAR = 1837 } }
