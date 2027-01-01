@@ -49,6 +49,8 @@ HEADERS = [
     "威望",
     "GDP",
     "GDP增速",
+    "健康赤字上限",
+    "健康赤字下限",
     "国外GDP",
     "人口",
     "人均GDP",
@@ -60,6 +62,9 @@ HEADERS = [
     "建筑等级",
     "国家",
 ]
+# Health-deficit band = weekly GDP * these rates (the game's GDP value is weekly GDP).
+HEALTH_CAP_RATE = 0.003
+HEALTH_FLOOR_RATE = 0.002
 RAW_HEADERS = [
     "年份",
     "国家排名",
@@ -85,13 +90,13 @@ NUMBER_FORMATS = {
     2: '"#"0',      # 国家排名
     3: "0",         # 威望
     5: "0.0%",      # GDP增速
-    8: "#,##0.0",   # 人均GDP
-    9: "0.0",       # 生活水平
-    10: "0.0%",     # 识字率
-    11: "0.0%",     # 激进派比例
-    12: "0.0%",     # 忠诚派比例
-    13: "0",        # 金融区+公司总部等级
-    14: "0",        # 建筑等级
+    10: "#,##0.0",  # 人均GDP
+    11: "0.0",      # 生活水平
+    12: "0.0%",     # 识字率
+    13: "0.0%",     # 激进派比例
+    14: "0.0%",     # 忠诚派比例
+    15: "0",        # 金融区+公司总部等级
+    16: "0",        # 建筑等级
 }
 RAW_FORMATS = {
     2: '"#"0',      # 国家排名
@@ -116,13 +121,15 @@ COLUMN_WIDTHS = {
     6: 12,
     7: 12,
     8: 12,
-    9: 10,
-    10: 10,
-    11: 11,
-    12: 11,
-    13: 20,
-    14: 10,
-    15: 22,
+    9: 12,
+    10: 12,
+    11: 10,
+    12: 10,
+    13: 11,
+    14: 11,
+    15: 20,
+    16: 10,
+    17: 22,
 }
 # (chart title, column in 原始数据 sheet, anchor on 走势图 sheet)
 CHARTS = [
@@ -318,8 +325,11 @@ def write_csv(records: dict, growth: dict, path: Path):
                     cells.append(_plain_cell(v))
             g = growth.get(y)
             growth_cell = "" if g is None else round(g, 4)
-            # 年份 国家排名 威望 GDP GDP增速 国外GDP 人口 人均GDP ... 国家
-            row = [y, cells[0], cells[1], cells[2], growth_cell] + cells[3:] + [rec["name"]]
+            gdp_raw = rec["values"][2]
+            cap_cell = format_kmb(gdp_raw * HEALTH_CAP_RATE) if gdp_raw is not None else ""
+            floor_cell = format_kmb(gdp_raw * HEALTH_FLOOR_RATE) if gdp_raw is not None else ""
+            # 年份 国家排名 威望 GDP GDP增速 健康赤字上限 健康赤字下限 国外GDP 人口 人均GDP ... 国家
+            row = [y, cells[0], cells[1], cells[2], growth_cell, cap_cell, floor_cell, cells[3], cells[4]] + cells[5:] + [rec["name"]]
             w.writerow(row)
 
 
@@ -351,16 +361,21 @@ def write_xlsx(records: dict, growth: dict, path: Path) -> bool:
     for r, y in enumerate(years, start=2):
         rec = records[y]
         vals = normalize(rec["values"])
+        gdp_raw = rec["values"][2]
+        cap_val = gdp_raw * HEALTH_CAP_RATE if gdp_raw is not None else None
+        floor_val = gdp_raw * HEALTH_FLOOR_RATE if gdp_raw is not None else None
         ws.cell(row=r, column=1, value=y)
         ws.cell(row=r, column=2, value=vals[0])                          # 国家排名
         ws.cell(row=r, column=3, value=vals[1])                          # 威望
         ws.cell(row=r, column=4, value=format_kmb(vals[2]))              # GDP (K/M/B text)
         gcell = ws.cell(row=r, column=5, value=growth.get(y))            # GDP增速
         gcell.number_format = NUMBER_FORMATS[5]
-        ws.cell(row=r, column=6, value=format_kmb(vals[3]))              # 国外GDP (K/M/B text)
-        ws.cell(row=r, column=7, value=format_kmb(vals[4]))              # 人口 (K/M/B text)
-        for col in range(8, 15):
-            cell = ws.cell(row=r, column=col, value=vals[col - 3])
+        ws.cell(row=r, column=6, value=format_kmb(cap_val))              # 健康赤字上限 = 周千分之3 GDP
+        ws.cell(row=r, column=7, value=format_kmb(floor_val))            # 健康赤字下限 = 周千分之2 GDP
+        ws.cell(row=r, column=8, value=format_kmb(vals[3]))              # 国外GDP (K/M/B text)
+        ws.cell(row=r, column=9, value=format_kmb(vals[4]))              # 人口 (K/M/B text)
+        for col in range(10, 17):
+            cell = ws.cell(row=r, column=col, value=vals[col - 5])
             fmt = NUMBER_FORMATS.get(col)
             if fmt:
                 cell.number_format = fmt
@@ -368,22 +383,22 @@ def write_xlsx(records: dict, growth: dict, path: Path) -> bool:
             fmt = NUMBER_FORMATS.get(col)
             if fmt:
                 ws.cell(row=r, column=col).number_format = fmt
-        ws.cell(row=r, column=15, value=rec["name"])
+        ws.cell(row=r, column=17, value=rec["name"])
 
     last_row = max(2, len(years) + 1)
-    for col in range(1, 16):
+    for col in range(1, 18):
         ws.column_dimensions[get_column_letter(col)].width = COLUMN_WIDTHS.get(col, 12)
-    for row in ws.iter_rows(min_row=1, max_row=last_row, min_col=1, max_col=15):
+    for row in ws.iter_rows(min_row=1, max_row=last_row, min_col=1, max_col=17):
         for cell in row:
             cell.border = border
-            if cell.column == 15:
+            if cell.column == 17:
                 cell.alignment = Alignment(horizontal="center")
-            elif cell.column in (4, 6, 7):
+            elif cell.column in (4, 6, 7, 8, 9):
                 cell.alignment = Alignment(horizontal="right")
             else:
                 cell.alignment = Alignment(horizontal="center" if cell.column == 1 else "right")
     ws.freeze_panes = "A2"
-    ws.auto_filter.ref = f"A1:O{last_row}"
+    ws.auto_filter.ref = f"A1:Q{last_row}"
 
     # ---------------- charts sheet + raw numeric sheet
     ws2 = wb.create_sheet("走势图")
