@@ -4,9 +4,13 @@
 
 The mod writes one line per recorded year into Victoria 3's logs/debug.log when
 you take the "Export Statistics to Log" decision in game. Each such line starts
-with "V3S;" and looks like:
+with "V3S;" and looks like (v0.3 format, 15 numeric columns):
 
-    V3S;1836;12345678;4.5;21000000;0.412;12.3;55;120;-150000;0.12;0.08;0.0;42;60;150;Prussia
+    V3S;1836;22690829;0.6;34586675;0.484;11.1;61;428;0.0;0.0;0.0;51;187;1923;4;12;550000;France
+
+Columns after the year, in order:
+    gdp;gdppc;pop;lit;sol;leg;pr;rad;loy;inf;army;bld;fin;rank;fgdp;country_name
+Lines written by older versions (14 numeric columns) are still understood.
 
 Run this script after clicking the export decision:
 
@@ -27,10 +31,35 @@ import sys
 from pathlib import Path
 
 MARKER = "V3S;"
+NUM_FIELDS = 15
+FIELD_KEYS = ["gdp", "gdppc", "pop", "lit", "sol", "leg", "pr", "rad", "loy", "inf", "army", "bld", "fin", "rank", "fgdp"]
+# old 14-column layout -> new index (gold and techs were dropped)
+OLD_TO_NEW = {0: 0, 1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 8: 7, 9: 8, 10: 9, 12: 10, 13: 11}
+DECIMALS = [0, 1, 0, 3, 1, 0, 0, 3, 3, 1, 0, 0, 0, 0, 0]
 
-# order of the 14 numeric columns that follow the year
-DECIMALS = [0, 1, 0, 3, 1, 0, 0, 0, 3, 3, 1, 0, 0, 0]
+# main sheet: 18 columns
 HEADERS = [
+    "年份",
+    "GDP",
+    "GDP增速",
+    "人均GDP",
+    "人口",
+    "识字率",
+    "平均生活水平",
+    "合法性",
+    "威望",
+    "激进派比例",
+    "忠诚派比例",
+    "恶名",
+    "陆军营数",
+    "建筑等级",
+    "金融区+公司总部等级",
+    "国家排名",
+    "国外GDP",
+    "国家",
+]
+# raw sheet: numeric values only
+RAW_HEADERS = [
     "年份",
     "GDP",
     "人均GDP",
@@ -39,52 +68,105 @@ HEADERS = [
     "平均生活水平",
     "合法性",
     "威望",
-    "国库黄金",
     "激进派比例",
     "忠诚派比例",
     "恶名",
-    "已研究科技",
     "陆军营数",
     "建筑等级",
+    "金融区+公司总部等级",
+    "国家排名",
+    "国外GDP",
     "国家",
 ]
-# 1-based Excel column index -> number format
+# indexes into the 15-value list that are shown as K/M/B text on the main sheet
+DISPLAY_KMB_IDX = (0, 2, 14)  # gdp, pop, foreign-owned GDP
+# percent-style columns in the values list (lit, radical, loyalist)
+PERCENT_COLS = (3, 7, 8)
+
 NUMBER_FORMATS = {
-    2: "#,##0",
-    3: "#,##0.0",
-    4: "#,##0",
-    5: "0.0%",
-    6: "0.0",
-    7: "0",
-    8: "0",
-    9: "#,##0",
-    10: "0.0%",
-    11: "0.0%",
-    12: "0.0",
-    13: "0",
-    14: "0",
-    15: "0",
+    3: "0.0%",      # GDP增速
+    4: "#,##0.0",   # 人均GDP
+    6: "0.0%",      # 识字率
+    7: "0.0",       # 平均生活水平
+    8: "0",         # 合法性
+    9: "0",         # 威望
+    10: "0.0%",     # 激进派比例
+    11: "0.0%",     # 忠诚派比例
+    12: "0.0",      # 恶名
+    13: "0",        # 陆军营数
+    14: "0",        # 建筑等级
+    15: "0",        # 金融区+公司总部等级
+    16: '"#"0',     # 国家排名 -> #1
+}
+# raw sheet: col 2..16 are the 15 numeric values
+RAW_FORMATS = {
+    2: "#,##0",     # GDP
+    3: "#,##0.0",   # 人均GDP
+    4: "#,##0",     # 人口
+    5: "0.0%",      # 识字率
+    6: "0.0",       # 平均生活水平
+    7: "0",         # 合法性
+    8: "0",         # 威望
+    9: "0.0%",      # 激进派比例
+    10: "0.0%",     # 忠诚派比例
+    11: "0.0",      # 恶名
+    12: "#,##0",    # 陆军营数
+    13: "#,##0",    # 建筑等级
+    14: "#,##0",    # 金融区+公司总部等级
+    15: '"#"0',     # 国家排名
+    16: "#,##0",    # 国外GDP
 }
 COLUMN_WIDTHS = {
     1: 8,
-    2: 14,
-    3: 12,
-    4: 14,
-    5: 10,
-    6: 12,
-    7: 8,
+    2: 12,
+    3: 10,
+    4: 12,
+    5: 12,
+    6: 10,
+    7: 12,
     8: 8,
-    9: 12,
+    9: 8,
     10: 11,
     11: 11,
     12: 8,
     13: 10,
     14: 10,
-    15: 10,
-    16: 22,
+    15: 20,
+    16: 10,
+    17: 12,
+    18: 22,
 }
-# percent-style columns: raw value may be a 0-1 fraction or already 0-100
-PERCENT_COLS = (3, 8, 9)  # 0-based index into the numbers list: lit, rad, loy
+CHARTS = [
+    ("GDP", 2, "A1"),
+    ("人均GDP", 3, "A18"),
+    ("人口", 4, "A35"),
+    ("识字率", 5, "A52"),
+    ("平均生活水平", 6, "A69"),
+]
+
+
+def format_kmb(value) -> str:
+    """1000 -> 1K, 1000K -> 1M, 1000M -> 1B (up to two decimals, trimmed)."""
+    if value is None:
+        return ""
+    try:
+        v = float(value)
+    except (TypeError, ValueError):
+        return ""
+    sign = "-" if v < 0 else ""
+    a = abs(v)
+    units = [(1e3, "K"), (1e6, "M"), (1e9, "B"), (1e12, "T")]
+    for idx in range(len(units) - 1, -1, -1):
+        div, suffix = units[idx]
+        if a >= div:
+            s = f"{a / div:.2f}".rstrip("0").rstrip(".")
+            if float(s) >= 1000 and idx + 1 < len(units):
+                div2, suffix2 = units[idx + 1]
+                s2 = f"{a / div2:.2f}".rstrip("0").rstrip(".")
+                return sign + s2 + suffix2
+            return sign + s + suffix
+    s = f"{a:.2f}".rstrip("0").rstrip(".")
+    return sign + (s or "0")
 
 
 def documents_dirs() -> list[Path]:
@@ -157,30 +239,37 @@ def parse_number(text: str):
 
 
 def parse_log(path: Path) -> dict[int, dict]:
-    """Return {year: {"values": [...], "name": str}} taking the LAST line per year."""
+    """Return {year: {"values": [15 floats], "name": str}} taking the LAST line per year."""
     records: dict[int, dict] = {}
-    n = len(DECIMALS)
     with open(path, "r", encoding="utf-8-sig", errors="replace") as f:
         for line in f:
             i = line.find(MARKER)
             if i < 0:
                 continue
             tokens = line[i:].rstrip("\r\n").split(";")
-            if len(tokens) < 3 + n:
+            if len(tokens) < 17:
                 continue
             year_tok = tokens[1].strip()
             if not re.fullmatch(r"\d{4}", year_tok):
                 continue
-            raw = tokens[2 : 2 + n]
-            values = [parse_number(t) for t in raw]
+            # new format: 15 numeric fields follow the year; old format: 14
+            if len(tokens) >= 18 and parse_number(tokens[16]) is not None:
+                raw = tokens[2:17]
+                name = ";".join(tokens[17:]).strip()
+                values = [parse_number(t) for t in raw]
+            else:
+                old = [parse_number(t) for t in tokens[2:16]]
+                name = ";".join(tokens[16:]).strip()
+                values = [None] * NUM_FIELDS
+                for old_i, new_i in OLD_TO_NEW.items():
+                    values[new_i] = old[old_i]
             if values[0] is None:
                 continue
-            name = ";".join(tokens[2 + n :]).strip()
             records[int(year_tok)] = {"values": values, "name": name}
     return records
 
 
-def normalize(values: list):
+def normalize(values: list) -> list:
     """Percent-style columns: store as fraction 0-1 so Excel can show a % format."""
     out = list(values)
     for idx in PERCENT_COLS:
@@ -191,7 +280,30 @@ def normalize(values: list):
     return out
 
 
-def write_csv(records: dict, path: Path):
+def growth_rates(records: dict[int, dict]) -> dict[int, float | None]:
+    """GDP growth of each recorded year relative to the previous recorded year."""
+    out: dict[int, float | None] = {}
+    prev = None
+    for y in sorted(records):
+        g = records[y]["values"][0]
+        if prev not in (None, 0) and g is not None:
+            out[y] = g / prev - 1.0
+        else:
+            out[y] = None
+        if g is not None:
+            prev = g
+    return out
+
+
+def _plain_cell(v):
+    if v is None:
+        return ""
+    if isinstance(v, float) and v.is_integer() and abs(v) < 1e15:
+        return int(v)
+    return v
+
+
+def write_csv(records: dict, growth: dict, path: Path):
     years = sorted(records)
     with open(path, "w", encoding="utf-8-sig", newline="") as f:
         w = csv.writer(f)
@@ -200,18 +312,18 @@ def write_csv(records: dict, path: Path):
             rec = records[y]
             vals = normalize(rec["values"])
             cells = []
-            for v in vals:
-                if v is None:
-                    cells.append("")
-                elif isinstance(v, float) and v.is_integer() and abs(v) < 1e15:
-                    cells.append(int(v))
+            for idx, v in enumerate(vals):
+                if idx in DISPLAY_KMB_IDX:
+                    cells.append(format_kmb(v))
                 else:
-                    cells.append(v)
-            row = [y] + cells + [rec["name"]]
+                    cells.append(_plain_cell(v))
+            g = growth.get(y)
+            growth_cell = "" if g is None else round(g, 4)
+            row = [y, cells[0], growth_cell] + cells[1:] + [rec["name"]]
             w.writerow(row)
 
 
-def write_xlsx(records: dict, path: Path) -> bool:
+def write_xlsx(records: dict, growth: dict, path: Path) -> bool:
     try:
         from openpyxl import Workbook
         from openpyxl.chart import LineChart, Reference
@@ -240,42 +352,67 @@ def write_xlsx(records: dict, path: Path) -> bool:
         rec = records[y]
         vals = normalize(rec["values"])
         ws.cell(row=r, column=1, value=y)
-        for col in range(2, 16):
-            v = vals[col - 2]
-            cell = ws.cell(row=r, column=col, value=v if v is not None else None)
+        ws.cell(row=r, column=2, value=format_kmb(vals[0]))            # GDP (K/M/B text)
+        gcell = ws.cell(row=r, column=3, value=growth.get(y))            # GDP增速
+        gcell.number_format = NUMBER_FORMATS[3]
+        for col in range(4, 18):
+            if col == 5:                                                 # 人口 (K/M/B text)
+                ws.cell(row=r, column=col, value=format_kmb(vals[2]))
+            elif col == 17:                                              # 国外GDP (K/M/B text)
+                ws.cell(row=r, column=col, value=format_kmb(vals[14]))
+            else:
+                ws.cell(row=r, column=col, value=vals[col - 3])
             fmt = NUMBER_FORMATS.get(col)
             if fmt:
-                cell.number_format = fmt
-        ws.cell(row=r, column=16, value=rec["name"])
+                ws.cell(row=r, column=col).number_format = fmt
+        ws.cell(row=r, column=18, value=rec["name"])
 
     last_row = max(2, len(years) + 1)
-    for col in range(1, 17):
+    for col in range(1, 19):
         ws.column_dimensions[get_column_letter(col)].width = COLUMN_WIDTHS.get(col, 12)
-    for row in ws.iter_rows(min_row=1, max_row=last_row, min_col=1, max_col=16):
+    for row in ws.iter_rows(min_row=1, max_row=last_row, min_col=1, max_col=18):
         for cell in row:
             cell.border = border
-            cell.alignment = Alignment(horizontal="center" if cell.column <= 1 or cell.column > 15 else "right")
+            if cell.column == 18:
+                cell.alignment = Alignment(horizontal="center")
+            elif cell.column in (2, 5, 17):
+                cell.alignment = Alignment(horizontal="right")
+            else:
+                cell.alignment = Alignment(horizontal="center" if cell.column == 1 else "right")
     ws.freeze_panes = "A2"
-    ws.auto_filter.ref = f"A1:P{last_row}"
+    ws.auto_filter.ref = f"A1:R{last_row}"
 
-    # ---------------- charts sheet
+    # ---------------- charts sheet + raw numeric sheet
     ws2 = wb.create_sheet("走势图")
-    chart_specs = [
-        ("GDP", 2, "A1"),
-        ("人均GDP", 3, "A18"),
-        ("人口", 4, "A35"),
-        ("识字率", 5, "A52"),
-        ("平均生活水平", 6, "A69"),
-    ]
+    raw = wb.create_sheet("原始数据")
+    for col, title in enumerate(RAW_HEADERS, start=1):
+        c = raw.cell(row=1, column=col, value=title)
+        c.fill = header_fill
+        c.font = header_font
+        c.alignment = Alignment(horizontal="center", vertical="center")
+    for r, y in enumerate(years, start=2):
+        rec = records[y]
+        vals = normalize(rec["values"])
+        raw.cell(row=r, column=1, value=y)
+        for col in range(2, 17):
+            c = raw.cell(row=r, column=col, value=vals[col - 2])
+            fmt = RAW_FORMATS.get(col)
+            if fmt:
+                c.number_format = fmt
+        raw.cell(row=r, column=17, value=rec["name"])
+    raw.freeze_panes = "A2"
+    for col in range(1, 18):
+        raw.column_dimensions[get_column_letter(col)].width = 14
+
     if len(years) >= 2:
-        for title, col_idx, anchor in chart_specs:
+        for title, col_idx, anchor in CHARTS:
             ch = LineChart()
             ch.title = title
             ch.height = 8.5
             ch.width = 17
             ch.style = 12
-            data = Reference(ws, min_col=col_idx, min_row=1, max_row=last_row, max_col=col_idx)
-            cats = Reference(ws, min_col=1, min_row=2, max_row=last_row)
+            data = Reference(raw, min_col=col_idx, min_row=1, max_row=last_row, max_col=col_idx)
+            cats = Reference(raw, min_col=1, min_row=2, max_row=last_row)
             ch.add_data(data, titles_from_data=True)
             ch.set_categories(cats)
             ch.x_axis.title = "年份"
@@ -328,17 +465,18 @@ def main() -> int:
         )
         return 3
 
+    growth = growth_rates(records)
     years = sorted(records)
     print(f"[信息] 找到 {len(years)} 个年份：{years[0]} - {years[-1]}")
 
     csv_path = Path(args.csv)
     csv_path.parent.mkdir(parents=True, exist_ok=True)
-    write_csv(records, csv_path)
+    write_csv(records, growth, csv_path)
     print(f"[完成] CSV 已写入：{csv_path}")
 
     xlsx_path = Path(args.out)
     xlsx_path.parent.mkdir(parents=True, exist_ok=True)
-    if write_xlsx(records, xlsx_path):
+    if write_xlsx(records, growth, xlsx_path):
         print(f"[完成] Excel 已写入：{xlsx_path}")
     else:
         print(

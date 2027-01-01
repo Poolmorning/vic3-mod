@@ -1,11 +1,11 @@
 ﻿l_simp_chinese:
  v3s_record_now_decision: "记录本年度统计数据"
- v3s_record_now_decision_desc: "手动记录当前国家本年度的数据快照：GDP、人均GDP、人口、识字率、平均生活水平、合法性、威望、国库黄金、激进派、忠诚派、恶名、已研究科技、陆军规模、建筑等级。若本年已有记录则不做任何改动。每年 1 月 1 日也会自动记录一次。点击后会弹窗确认。"
+ v3s_record_now_decision_desc: "手动记录当前国家本年度的数据快照：GDP、人均GDP、人口、识字率、平均生活水平、合法性、威望、激进派、忠诚派、恶名、陆军规模、建筑等级、金融区与公司总部等级、国家排名、国外GDP。若本年已有记录则不做任何改动（旧版存档缺少新指标时会在首次点击时补齐）。每年 1 月 1 日也会自动记录一次。点击后会弹窗确认。"
  v3s_export_stats_decision: "导出统计数据到日志"
  v3s_export_stats_decision_desc: "把所有已记录的年度统计数据（1836 年起）写入 logs/debug.log。点击后会弹窗告诉你数据存在哪里、怎么生成 Excel。"
  v3s.1.t: "统计数据已导出到日志"
  v3s.1.d: "所有已记录的年度数据已写入游戏日志，也就是你的「记录文档」：\n#bold 文档\\Paradox Interactive\\Victoria 3\\logs\\debug.log#!\n（本机的「文档」在 D 盘时，完整路径就是 #bold D:////Documents////Paradox Interactive\\Victoria 3\\logs\\debug.log#!。）\n\n用记事本打开它，搜索以 #bold V3S;#! 开头的行，每行是一个年份的 14 项数据。\n\n#bold 生成 Excel 表格：#! 打开 mod 文件夹（文档\\Paradox Interactive\\Victoria 3\\mod\\V3StatisticalYearbook），双击里面的 #bold tools\\export_stats.bat#!。脚本会自动找到 debug.log，在 mod 文件夹的 tools 目录里生成 #bold v3_stats_export.xlsx#!（含「年度数据」和「走势图」两个工作表）并自动用 Excel/WPS 打开，不需要你手动找日志。"
  v3s.1.a: "明白了"
  v3s.2.t: "本年度统计已记录"
- v3s.2.d: "本国当前年份的数据快照已保存：GDP、人均GDP、人口、识字率、平均生活水平、合法性、威望、国库黄金、激进派、忠诚派、恶名、已研究科技、陆军规模、建筑等级，共 14 项。\n\n如果本年之前已经记录过，则保留原记录、不会覆盖。数据保存在本国变量里，随时可以点击决议 #bold 导出统计数据到日志#! 把它写到日志。"
+ v3s.2.d: "本国当前年份的数据快照已保存：GDP、人均GDP、人口、识字率、平均生活水平、合法性、威望、激进派、忠诚派、恶名、陆军规模、建筑等级、金融区与公司总部等级、国家排名、国外GDP，共 15 项。\n\n如果本年之前已经记录过，则保留原记录、不会覆盖（旧版存档缺少新指标时首次点击会补齐）。数据保存在本国变量里，随时可以点击决议 #bold 导出统计数据到日志#! 把它写到日志。"
  v3s.2.a: "好"

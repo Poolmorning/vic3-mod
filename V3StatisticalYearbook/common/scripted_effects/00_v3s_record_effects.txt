@@ -10,13 +10,339 @@ v3s_record_year = {
 	set_variable = { name = v3s_sol_$YEAR$ value = average_sol }
 	set_variable = { name = v3s_leg_$YEAR$ value = legitimacy }
 	set_variable = { name = v3s_pr_$YEAR$ value = prestige }
-	set_variable = { name = v3s_gold_$YEAR$ value = gold_reserves }
 	set_variable = { name = v3s_rad_$YEAR$ value = radical_fraction }
 	set_variable = { name = v3s_loy_$YEAR$ value = loyalist_fraction }
 	set_variable = { name = v3s_inf_$YEAR$ value = infamy }
-	set_variable = { name = v3s_tech_$YEAR$ value = techs_researched }
 	set_variable = { name = v3s_army_$YEAR$ value = army_size }
 	set_variable = { name = v3s_bld_$YEAR$ value = building_levels }
+	set_variable = { name = v3s_fin_$YEAR$ value = v3s_fin_levels_value }
+	v3s_record_rank = { YEAR = $YEAR$ }
+	v3s_record_foreign_gdp = { YEAR = $YEAR$ }
+}
+
+# World (overall) rank position -> v3s_rank_$YEAR$.
+# global_country_ranking is a comparison trigger (lower is better), so map it to a number.
+v3s_record_rank = {
+	set_variable = { name = v3s_rank_$YEAR$ value = 0 }
+	if = { limit = { global_country_ranking = 1 } set_variable = { name = v3s_rank_$YEAR$ value = 1 } }
+	else_if = { limit = { global_country_ranking = 2 } set_variable = { name = v3s_rank_$YEAR$ value = 2 } }
+	else_if = { limit = { global_country_ranking = 3 } set_variable = { name = v3s_rank_$YEAR$ value = 3 } }
+	else_if = { limit = { global_country_ranking = 4 } set_variable = { name = v3s_rank_$YEAR$ value = 4 } }
+	else_if = { limit = { global_country_ranking = 5 } set_variable = { name = v3s_rank_$YEAR$ value = 5 } }
+	else_if = { limit = { global_country_ranking = 6 } set_variable = { name = v3s_rank_$YEAR$ value = 6 } }
+	else_if = { limit = { global_country_ranking = 7 } set_variable = { name = v3s_rank_$YEAR$ value = 7 } }
+	else_if = { limit = { global_country_ranking = 8 } set_variable = { name = v3s_rank_$YEAR$ value = 8 } }
+	else_if = { limit = { global_country_ranking = 9 } set_variable = { name = v3s_rank_$YEAR$ value = 9 } }
+	else_if = { limit = { global_country_ranking = 10 } set_variable = { name = v3s_rank_$YEAR$ value = 10 } }
+	else_if = { limit = { global_country_ranking = 11 } set_variable = { name = v3s_rank_$YEAR$ value = 11 } }
+	else_if = { limit = { global_country_ranking = 12 } set_variable = { name = v3s_rank_$YEAR$ value = 12 } }
+	else_if = { limit = { global_country_ranking = 13 } set_variable = { name = v3s_rank_$YEAR$ value = 13 } }
+	else_if = { limit = { global_country_ranking = 14 } set_variable = { name = v3s_rank_$YEAR$ value = 14 } }
+	else_if = { limit = { global_country_ranking = 15 } set_variable = { name = v3s_rank_$YEAR$ value = 15 } }
+	else_if = { limit = { global_country_ranking = 16 } set_variable = { name = v3s_rank_$YEAR$ value = 16 } }
+	else_if = { limit = { global_country_ranking = 17 } set_variable = { name = v3s_rank_$YEAR$ value = 17 } }
+	else_if = { limit = { global_country_ranking = 18 } set_variable = { name = v3s_rank_$YEAR$ value = 18 } }
+	else_if = { limit = { global_country_ranking = 19 } set_variable = { name = v3s_rank_$YEAR$ value = 19 } }
+	else_if = { limit = { global_country_ranking = 20 } set_variable = { name = v3s_rank_$YEAR$ value = 20 } }
+	else_if = { limit = { global_country_ranking = 21 } set_variable = { name = v3s_rank_$YEAR$ value = 21 } }
+	else_if = { limit = { global_country_ranking = 22 } set_variable = { name = v3s_rank_$YEAR$ value = 22 } }
+	else_if = { limit = { global_country_ranking = 23 } set_variable = { name = v3s_rank_$YEAR$ value = 23 } }
+	else_if = { limit = { global_country_ranking = 24 } set_variable = { name = v3s_rank_$YEAR$ value = 24 } }
+	else_if = { limit = { global_country_ranking = 25 } set_variable = { name = v3s_rank_$YEAR$ value = 25 } }
+	else_if = { limit = { global_country_ranking = 26 } set_variable = { name = v3s_rank_$YEAR$ value = 26 } }
+	else_if = { limit = { global_country_ranking = 27 } set_variable = { name = v3s_rank_$YEAR$ value = 27 } }
+	else_if = { limit = { global_country_ranking = 28 } set_variable = { name = v3s_rank_$YEAR$ value = 28 } }
+	else_if = { limit = { global_country_ranking = 29 } set_variable = { name = v3s_rank_$YEAR$ value = 29 } }
+	else_if = { limit = { global_country_ranking = 30 } set_variable = { name = v3s_rank_$YEAR$ value = 30 } }
+	else_if = { limit = { global_country_ranking = 31 } set_variable = { name = v3s_rank_$YEAR$ value = 31 } }
+	else_if = { limit = { global_country_ranking = 32 } set_variable = { name = v3s_rank_$YEAR$ value = 32 } }
+	else_if = { limit = { global_country_ranking = 33 } set_variable = { name = v3s_rank_$YEAR$ value = 33 } }
+	else_if = { limit = { global_country_ranking = 34 } set_variable = { name = v3s_rank_$YEAR$ value = 34 } }
+	else_if = { limit = { global_country_ranking = 35 } set_variable = { name = v3s_rank_$YEAR$ value = 35 } }
+	else_if = { limit = { global_country_ranking = 36 } set_variable = { name = v3s_rank_$YEAR$ value = 36 } }
+	else_if = { limit = { global_country_ranking = 37 } set_variable = { name = v3s_rank_$YEAR$ value = 37 } }
+	else_if = { limit = { global_country_ranking = 38 } set_variable = { name = v3s_rank_$YEAR$ value = 38 } }
+	else_if = { limit = { global_country_ranking = 39 } set_variable = { name = v3s_rank_$YEAR$ value = 39 } }
+	else_if = { limit = { global_country_ranking = 40 } set_variable = { name = v3s_rank_$YEAR$ value = 40 } }
+	else_if = { limit = { global_country_ranking = 41 } set_variable = { name = v3s_rank_$YEAR$ value = 41 } }
+	else_if = { limit = { global_country_ranking = 42 } set_variable = { name = v3s_rank_$YEAR$ value = 42 } }
+	else_if = { limit = { global_country_ranking = 43 } set_variable = { name = v3s_rank_$YEAR$ value = 43 } }
+	else_if = { limit = { global_country_ranking = 44 } set_variable = { name = v3s_rank_$YEAR$ value = 44 } }
+	else_if = { limit = { global_country_ranking = 45 } set_variable = { name = v3s_rank_$YEAR$ value = 45 } }
+	else_if = { limit = { global_country_ranking = 46 } set_variable = { name = v3s_rank_$YEAR$ value = 46 } }
+	else_if = { limit = { global_country_ranking = 47 } set_variable = { name = v3s_rank_$YEAR$ value = 47 } }
+	else_if = { limit = { global_country_ranking = 48 } set_variable = { name = v3s_rank_$YEAR$ value = 48 } }
+	else_if = { limit = { global_country_ranking = 49 } set_variable = { name = v3s_rank_$YEAR$ value = 49 } }
+	else_if = { limit = { global_country_ranking = 50 } set_variable = { name = v3s_rank_$YEAR$ value = 50 } }
+	else_if = { limit = { global_country_ranking = 51 } set_variable = { name = v3s_rank_$YEAR$ value = 51 } }
+	else_if = { limit = { global_country_ranking = 52 } set_variable = { name = v3s_rank_$YEAR$ value = 52 } }
+	else_if = { limit = { global_country_ranking = 53 } set_variable = { name = v3s_rank_$YEAR$ value = 53 } }
+	else_if = { limit = { global_country_ranking = 54 } set_variable = { name = v3s_rank_$YEAR$ value = 54 } }
+	else_if = { limit = { global_country_ranking = 55 } set_variable = { name = v3s_rank_$YEAR$ value = 55 } }
+	else_if = { limit = { global_country_ranking = 56 } set_variable = { name = v3s_rank_$YEAR$ value = 56 } }
+	else_if = { limit = { global_country_ranking = 57 } set_variable = { name = v3s_rank_$YEAR$ value = 57 } }
+	else_if = { limit = { global_country_ranking = 58 } set_variable = { name = v3s_rank_$YEAR$ value = 58 } }
+	else_if = { limit = { global_country_ranking = 59 } set_variable = { name = v3s_rank_$YEAR$ value = 59 } }
+	else_if = { limit = { global_country_ranking = 60 } set_variable = { name = v3s_rank_$YEAR$ value = 60 } }
+	else_if = { limit = { global_country_ranking = 61 } set_variable = { name = v3s_rank_$YEAR$ value = 61 } }
+	else_if = { limit = { global_country_ranking = 62 } set_variable = { name = v3s_rank_$YEAR$ value = 62 } }
+	else_if = { limit = { global_country_ranking = 63 } set_variable = { name = v3s_rank_$YEAR$ value = 63 } }
+	else_if = { limit = { global_country_ranking = 64 } set_variable = { name = v3s_rank_$YEAR$ value = 64 } }
+	else_if = { limit = { global_country_ranking = 65 } set_variable = { name = v3s_rank_$YEAR$ value = 65 } }
+	else_if = { limit = { global_country_ranking = 66 } set_variable = { name = v3s_rank_$YEAR$ value = 66 } }
+	else_if = { limit = { global_country_ranking = 67 } set_variable = { name = v3s_rank_$YEAR$ value = 67 } }
+	else_if = { limit = { global_country_ranking = 68 } set_variable = { name = v3s_rank_$YEAR$ value = 68 } }
+	else_if = { limit = { global_country_ranking = 69 } set_variable = { name = v3s_rank_$YEAR$ value = 69 } }
+	else_if = { limit = { global_country_ranking = 70 } set_variable = { name = v3s_rank_$YEAR$ value = 70 } }
+	else_if = { limit = { global_country_ranking = 71 } set_variable = { name = v3s_rank_$YEAR$ value = 71 } }
+	else_if = { limit = { global_country_ranking = 72 } set_variable = { name = v3s_rank_$YEAR$ value = 72 } }
+	else_if = { limit = { global_country_ranking = 73 } set_variable = { name = v3s_rank_$YEAR$ value = 73 } }
+	else_if = { limit = { global_country_ranking = 74 } set_variable = { name = v3s_rank_$YEAR$ value = 74 } }
+	else_if = { limit = { global_country_ranking = 75 } set_variable = { name = v3s_rank_$YEAR$ value = 75 } }
+	else_if = { limit = { global_country_ranking = 76 } set_variable = { name = v3s_rank_$YEAR$ value = 76 } }
+	else_if = { limit = { global_country_ranking = 77 } set_variable = { name = v3s_rank_$YEAR$ value = 77 } }
+	else_if = { limit = { global_country_ranking = 78 } set_variable = { name = v3s_rank_$YEAR$ value = 78 } }
+	else_if = { limit = { global_country_ranking = 79 } set_variable = { name = v3s_rank_$YEAR$ value = 79 } }
+	else_if = { limit = { global_country_ranking = 80 } set_variable = { name = v3s_rank_$YEAR$ value = 80 } }
+	else_if = { limit = { global_country_ranking = 81 } set_variable = { name = v3s_rank_$YEAR$ value = 81 } }
+	else_if = { limit = { global_country_ranking = 82 } set_variable = { name = v3s_rank_$YEAR$ value = 82 } }
+	else_if = { limit = { global_country_ranking = 83 } set_variable = { name = v3s_rank_$YEAR$ value = 83 } }
+	else_if = { limit = { global_country_ranking = 84 } set_variable = { name = v3s_rank_$YEAR$ value = 84 } }
+	else_if = { limit = { global_country_ranking = 85 } set_variable = { name = v3s_rank_$YEAR$ value = 85 } }
+	else_if = { limit = { global_country_ranking = 86 } set_variable = { name = v3s_rank_$YEAR$ value = 86 } }
+	else_if = { limit = { global_country_ranking = 87 } set_variable = { name = v3s_rank_$YEAR$ value = 87 } }
+	else_if = { limit = { global_country_ranking = 88 } set_variable = { name = v3s_rank_$YEAR$ value = 88 } }
+	else_if = { limit = { global_country_ranking = 89 } set_variable = { name = v3s_rank_$YEAR$ value = 89 } }
+	else_if = { limit = { global_country_ranking = 90 } set_variable = { name = v3s_rank_$YEAR$ value = 90 } }
+	else_if = { limit = { global_country_ranking = 91 } set_variable = { name = v3s_rank_$YEAR$ value = 91 } }
+	else_if = { limit = { global_country_ranking = 92 } set_variable = { name = v3s_rank_$YEAR$ value = 92 } }
+	else_if = { limit = { global_country_ranking = 93 } set_variable = { name = v3s_rank_$YEAR$ value = 93 } }
+	else_if = { limit = { global_country_ranking = 94 } set_variable = { name = v3s_rank_$YEAR$ value = 94 } }
+	else_if = { limit = { global_country_ranking = 95 } set_variable = { name = v3s_rank_$YEAR$ value = 95 } }
+	else_if = { limit = { global_country_ranking = 96 } set_variable = { name = v3s_rank_$YEAR$ value = 96 } }
+	else_if = { limit = { global_country_ranking = 97 } set_variable = { name = v3s_rank_$YEAR$ value = 97 } }
+	else_if = { limit = { global_country_ranking = 98 } set_variable = { name = v3s_rank_$YEAR$ value = 98 } }
+	else_if = { limit = { global_country_ranking = 99 } set_variable = { name = v3s_rank_$YEAR$ value = 99 } }
+	else_if = { limit = { global_country_ranking = 100 } set_variable = { name = v3s_rank_$YEAR$ value = 100 } }
+	else_if = { limit = { global_country_ranking = 101 } set_variable = { name = v3s_rank_$YEAR$ value = 101 } }
+	else_if = { limit = { global_country_ranking = 102 } set_variable = { name = v3s_rank_$YEAR$ value = 102 } }
+	else_if = { limit = { global_country_ranking = 103 } set_variable = { name = v3s_rank_$YEAR$ value = 103 } }
+	else_if = { limit = { global_country_ranking = 104 } set_variable = { name = v3s_rank_$YEAR$ value = 104 } }
+	else_if = { limit = { global_country_ranking = 105 } set_variable = { name = v3s_rank_$YEAR$ value = 105 } }
+	else_if = { limit = { global_country_ranking = 106 } set_variable = { name = v3s_rank_$YEAR$ value = 106 } }
+	else_if = { limit = { global_country_ranking = 107 } set_variable = { name = v3s_rank_$YEAR$ value = 107 } }
+	else_if = { limit = { global_country_ranking = 108 } set_variable = { name = v3s_rank_$YEAR$ value = 108 } }
+	else_if = { limit = { global_country_ranking = 109 } set_variable = { name = v3s_rank_$YEAR$ value = 109 } }
+	else_if = { limit = { global_country_ranking = 110 } set_variable = { name = v3s_rank_$YEAR$ value = 110 } }
+	else_if = { limit = { global_country_ranking = 111 } set_variable = { name = v3s_rank_$YEAR$ value = 111 } }
+	else_if = { limit = { global_country_ranking = 112 } set_variable = { name = v3s_rank_$YEAR$ value = 112 } }
+	else_if = { limit = { global_country_ranking = 113 } set_variable = { name = v3s_rank_$YEAR$ value = 113 } }
+	else_if = { limit = { global_country_ranking = 114 } set_variable = { name = v3s_rank_$YEAR$ value = 114 } }
+	else_if = { limit = { global_country_ranking = 115 } set_variable = { name = v3s_rank_$YEAR$ value = 115 } }
+	else_if = { limit = { global_country_ranking = 116 } set_variable = { name = v3s_rank_$YEAR$ value = 116 } }
+	else_if = { limit = { global_country_ranking = 117 } set_variable = { name = v3s_rank_$YEAR$ value = 117 } }
+	else_if = { limit = { global_country_ranking = 118 } set_variable = { name = v3s_rank_$YEAR$ value = 118 } }
+	else_if = { limit = { global_country_ranking = 119 } set_variable = { name = v3s_rank_$YEAR$ value = 119 } }
+	else_if = { limit = { global_country_ranking = 120 } set_variable = { name = v3s_rank_$YEAR$ value = 120 } }
+	else_if = { limit = { global_country_ranking = 121 } set_variable = { name = v3s_rank_$YEAR$ value = 121 } }
+	else_if = { limit = { global_country_ranking = 122 } set_variable = { name = v3s_rank_$YEAR$ value = 122 } }
+	else_if = { limit = { global_country_ranking = 123 } set_variable = { name = v3s_rank_$YEAR$ value = 123 } }
+	else_if = { limit = { global_country_ranking = 124 } set_variable = { name = v3s_rank_$YEAR$ value = 124 } }
+	else_if = { limit = { global_country_ranking = 125 } set_variable = { name = v3s_rank_$YEAR$ value = 125 } }
+	else_if = { limit = { global_country_ranking = 126 } set_variable = { name = v3s_rank_$YEAR$ value = 126 } }
+	else_if = { limit = { global_country_ranking = 127 } set_variable = { name = v3s_rank_$YEAR$ value = 127 } }
+	else_if = { limit = { global_country_ranking = 128 } set_variable = { name = v3s_rank_$YEAR$ value = 128 } }
+	else_if = { limit = { global_country_ranking = 129 } set_variable = { name = v3s_rank_$YEAR$ value = 129 } }
+	else_if = { limit = { global_country_ranking = 130 } set_variable = { name = v3s_rank_$YEAR$ value = 130 } }
+	else_if = { limit = { global_country_ranking = 131 } set_variable = { name = v3s_rank_$YEAR$ value = 131 } }
+	else_if = { limit = { global_country_ranking = 132 } set_variable = { name = v3s_rank_$YEAR$ value = 132 } }
+	else_if = { limit = { global_country_ranking = 133 } set_variable = { name = v3s_rank_$YEAR$ value = 133 } }
+	else_if = { limit = { global_country_ranking = 134 } set_variable = { name = v3s_rank_$YEAR$ value = 134 } }
+	else_if = { limit = { global_country_ranking = 135 } set_variable = { name = v3s_rank_$YEAR$ value = 135 } }
+	else_if = { limit = { global_country_ranking = 136 } set_variable = { name = v3s_rank_$YEAR$ value = 136 } }
+	else_if = { limit = { global_country_ranking = 137 } set_variable = { name = v3s_rank_$YEAR$ value = 137 } }
+	else_if = { limit = { global_country_ranking = 138 } set_variable = { name = v3s_rank_$YEAR$ value = 138 } }
+	else_if = { limit = { global_country_ranking = 139 } set_variable = { name = v3s_rank_$YEAR$ value = 139 } }
+	else_if = { limit = { global_country_ranking = 140 } set_variable = { name = v3s_rank_$YEAR$ value = 140 } }
+	else_if = { limit = { global_country_ranking = 141 } set_variable = { name = v3s_rank_$YEAR$ value = 141 } }
+	else_if = { limit = { global_country_ranking = 142 } set_variable = { name = v3s_rank_$YEAR$ value = 142 } }
+	else_if = { limit = { global_country_ranking = 143 } set_variable = { name = v3s_rank_$YEAR$ value = 143 } }
+	else_if = { limit = { global_country_ranking = 144 } set_variable = { name = v3s_rank_$YEAR$ value = 144 } }
+	else_if = { limit = { global_country_ranking = 145 } set_variable = { name = v3s_rank_$YEAR$ value = 145 } }
+	else_if = { limit = { global_country_ranking = 146 } set_variable = { name = v3s_rank_$YEAR$ value = 146 } }
+	else_if = { limit = { global_country_ranking = 147 } set_variable = { name = v3s_rank_$YEAR$ value = 147 } }
+	else_if = { limit = { global_country_ranking = 148 } set_variable = { name = v3s_rank_$YEAR$ value = 148 } }
+	else_if = { limit = { global_country_ranking = 149 } set_variable = { name = v3s_rank_$YEAR$ value = 149 } }
+	else_if = { limit = { global_country_ranking = 150 } set_variable = { name = v3s_rank_$YEAR$ value = 150 } }
+	else_if = { limit = { global_country_ranking = 151 } set_variable = { name = v3s_rank_$YEAR$ value = 151 } }
+	else_if = { limit = { global_country_ranking = 152 } set_variable = { name = v3s_rank_$YEAR$ value = 152 } }
+	else_if = { limit = { global_country_ranking = 153 } set_variable = { name = v3s_rank_$YEAR$ value = 153 } }
+	else_if = { limit = { global_country_ranking = 154 } set_variable = { name = v3s_rank_$YEAR$ value = 154 } }
+	else_if = { limit = { global_country_ranking = 155 } set_variable = { name = v3s_rank_$YEAR$ value = 155 } }
+	else_if = { limit = { global_country_ranking = 156 } set_variable = { name = v3s_rank_$YEAR$ value = 156 } }
+	else_if = { limit = { global_country_ranking = 157 } set_variable = { name = v3s_rank_$YEAR$ value = 157 } }
+	else_if = { limit = { global_country_ranking = 158 } set_variable = { name = v3s_rank_$YEAR$ value = 158 } }
+	else_if = { limit = { global_country_ranking = 159 } set_variable = { name = v3s_rank_$YEAR$ value = 159 } }
+	else_if = { limit = { global_country_ranking = 160 } set_variable = { name = v3s_rank_$YEAR$ value = 160 } }
+	else_if = { limit = { global_country_ranking = 161 } set_variable = { name = v3s_rank_$YEAR$ value = 161 } }
+	else_if = { limit = { global_country_ranking = 162 } set_variable = { name = v3s_rank_$YEAR$ value = 162 } }
+	else_if = { limit = { global_country_ranking = 163 } set_variable = { name = v3s_rank_$YEAR$ value = 163 } }
+	else_if = { limit = { global_country_ranking = 164 } set_variable = { name = v3s_rank_$YEAR$ value = 164 } }
+	else_if = { limit = { global_country_ranking = 165 } set_variable = { name = v3s_rank_$YEAR$ value = 165 } }
+	else_if = { limit = { global_country_ranking = 166 } set_variable = { name = v3s_rank_$YEAR$ value = 166 } }
+	else_if = { limit = { global_country_ranking = 167 } set_variable = { name = v3s_rank_$YEAR$ value = 167 } }
+	else_if = { limit = { global_country_ranking = 168 } set_variable = { name = v3s_rank_$YEAR$ value = 168 } }
+	else_if = { limit = { global_country_ranking = 169 } set_variable = { name = v3s_rank_$YEAR$ value = 169 } }
+	else_if = { limit = { global_country_ranking = 170 } set_variable = { name = v3s_rank_$YEAR$ value = 170 } }
+	else_if = { limit = { global_country_ranking = 171 } set_variable = { name = v3s_rank_$YEAR$ value = 171 } }
+	else_if = { limit = { global_country_ranking = 172 } set_variable = { name = v3s_rank_$YEAR$ value = 172 } }
+	else_if = { limit = { global_country_ranking = 173 } set_variable = { name = v3s_rank_$YEAR$ value = 173 } }
+	else_if = { limit = { global_country_ranking = 174 } set_variable = { name = v3s_rank_$YEAR$ value = 174 } }
+	else_if = { limit = { global_country_ranking = 175 } set_variable = { name = v3s_rank_$YEAR$ value = 175 } }
+	else_if = { limit = { global_country_ranking = 176 } set_variable = { name = v3s_rank_$YEAR$ value = 176 } }
+	else_if = { limit = { global_country_ranking = 177 } set_variable = { name = v3s_rank_$YEAR$ value = 177 } }
+	else_if = { limit = { global_country_ranking = 178 } set_variable = { name = v3s_rank_$YEAR$ value = 178 } }
+	else_if = { limit = { global_country_ranking = 179 } set_variable = { name = v3s_rank_$YEAR$ value = 179 } }
+	else_if = { limit = { global_country_ranking = 180 } set_variable = { name = v3s_rank_$YEAR$ value = 180 } }
+	else_if = { limit = { global_country_ranking = 181 } set_variable = { name = v3s_rank_$YEAR$ value = 181 } }
+	else_if = { limit = { global_country_ranking = 182 } set_variable = { name = v3s_rank_$YEAR$ value = 182 } }
+	else_if = { limit = { global_country_ranking = 183 } set_variable = { name = v3s_rank_$YEAR$ value = 183 } }
+	else_if = { limit = { global_country_ranking = 184 } set_variable = { name = v3s_rank_$YEAR$ value = 184 } }
+	else_if = { limit = { global_country_ranking = 185 } set_variable = { name = v3s_rank_$YEAR$ value = 185 } }
+	else_if = { limit = { global_country_ranking = 186 } set_variable = { name = v3s_rank_$YEAR$ value = 186 } }
+	else_if = { limit = { global_country_ranking = 187 } set_variable = { name = v3s_rank_$YEAR$ value = 187 } }
+	else_if = { limit = { global_country_ranking = 188 } set_variable = { name = v3s_rank_$YEAR$ value = 188 } }
+	else_if = { limit = { global_country_ranking = 189 } set_variable = { name = v3s_rank_$YEAR$ value = 189 } }
+	else_if = { limit = { global_country_ranking = 190 } set_variable = { name = v3s_rank_$YEAR$ value = 190 } }
+	else_if = { limit = { global_country_ranking = 191 } set_variable = { name = v3s_rank_$YEAR$ value = 191 } }
+	else_if = { limit = { global_country_ranking = 192 } set_variable = { name = v3s_rank_$YEAR$ value = 192 } }
+	else_if = { limit = { global_country_ranking = 193 } set_variable = { name = v3s_rank_$YEAR$ value = 193 } }
+	else_if = { limit = { global_country_ranking = 194 } set_variable = { name = v3s_rank_$YEAR$ value = 194 } }
+	else_if = { limit = { global_country_ranking = 195 } set_variable = { name = v3s_rank_$YEAR$ value = 195 } }
+	else_if = { limit = { global_country_ranking = 196 } set_variable = { name = v3s_rank_$YEAR$ value = 196 } }
+	else_if = { limit = { global_country_ranking = 197 } set_variable = { name = v3s_rank_$YEAR$ value = 197 } }
+	else_if = { limit = { global_country_ranking = 198 } set_variable = { name = v3s_rank_$YEAR$ value = 198 } }
+	else_if = { limit = { global_country_ranking = 199 } set_variable = { name = v3s_rank_$YEAR$ value = 199 } }
+	else_if = { limit = { global_country_ranking = 200 } set_variable = { name = v3s_rank_$YEAR$ value = 200 } }
+	else_if = { limit = { global_country_ranking = 201 } set_variable = { name = v3s_rank_$YEAR$ value = 201 } }
+	else_if = { limit = { global_country_ranking = 202 } set_variable = { name = v3s_rank_$YEAR$ value = 202 } }
+	else_if = { limit = { global_country_ranking = 203 } set_variable = { name = v3s_rank_$YEAR$ value = 203 } }
+	else_if = { limit = { global_country_ranking = 204 } set_variable = { name = v3s_rank_$YEAR$ value = 204 } }
+	else_if = { limit = { global_country_ranking = 205 } set_variable = { name = v3s_rank_$YEAR$ value = 205 } }
+	else_if = { limit = { global_country_ranking = 206 } set_variable = { name = v3s_rank_$YEAR$ value = 206 } }
+	else_if = { limit = { global_country_ranking = 207 } set_variable = { name = v3s_rank_$YEAR$ value = 207 } }
+	else_if = { limit = { global_country_ranking = 208 } set_variable = { name = v3s_rank_$YEAR$ value = 208 } }
+	else_if = { limit = { global_country_ranking = 209 } set_variable = { name = v3s_rank_$YEAR$ value = 209 } }
+	else_if = { limit = { global_country_ranking = 210 } set_variable = { name = v3s_rank_$YEAR$ value = 210 } }
+	else_if = { limit = { global_country_ranking = 211 } set_variable = { name = v3s_rank_$YEAR$ value = 211 } }
+	else_if = { limit = { global_country_ranking = 212 } set_variable = { name = v3s_rank_$YEAR$ value = 212 } }
+	else_if = { limit = { global_country_ranking = 213 } set_variable = { name = v3s_rank_$YEAR$ value = 213 } }
+	else_if = { limit = { global_country_ranking = 214 } set_variable = { name = v3s_rank_$YEAR$ value = 214 } }
+	else_if = { limit = { global_country_ranking = 215 } set_variable = { name = v3s_rank_$YEAR$ value = 215 } }
+	else_if = { limit = { global_country_ranking = 216 } set_variable = { name = v3s_rank_$YEAR$ value = 216 } }
+	else_if = { limit = { global_country_ranking = 217 } set_variable = { name = v3s_rank_$YEAR$ value = 217 } }
+	else_if = { limit = { global_country_ranking = 218 } set_variable = { name = v3s_rank_$YEAR$ value = 218 } }
+	else_if = { limit = { global_country_ranking = 219 } set_variable = { name = v3s_rank_$YEAR$ value = 219 } }
+	else_if = { limit = { global_country_ranking = 220 } set_variable = { name = v3s_rank_$YEAR$ value = 220 } }
+	else_if = { limit = { global_country_ranking = 221 } set_variable = { name = v3s_rank_$YEAR$ value = 221 } }
+	else_if = { limit = { global_country_ranking = 222 } set_variable = { name = v3s_rank_$YEAR$ value = 222 } }
+	else_if = { limit = { global_country_ranking = 223 } set_variable = { name = v3s_rank_$YEAR$ value = 223 } }
+	else_if = { limit = { global_country_ranking = 224 } set_variable = { name = v3s_rank_$YEAR$ value = 224 } }
+	else_if = { limit = { global_country_ranking = 225 } set_variable = { name = v3s_rank_$YEAR$ value = 225 } }
+	else_if = { limit = { global_country_ranking = 226 } set_variable = { name = v3s_rank_$YEAR$ value = 226 } }
+	else_if = { limit = { global_country_ranking = 227 } set_variable = { name = v3s_rank_$YEAR$ value = 227 } }
+	else_if = { limit = { global_country_ranking = 228 } set_variable = { name = v3s_rank_$YEAR$ value = 228 } }
+	else_if = { limit = { global_country_ranking = 229 } set_variable = { name = v3s_rank_$YEAR$ value = 229 } }
+	else_if = { limit = { global_country_ranking = 230 } set_variable = { name = v3s_rank_$YEAR$ value = 230 } }
+	else_if = { limit = { global_country_ranking = 231 } set_variable = { name = v3s_rank_$YEAR$ value = 231 } }
+	else_if = { limit = { global_country_ranking = 232 } set_variable = { name = v3s_rank_$YEAR$ value = 232 } }
+	else_if = { limit = { global_country_ranking = 233 } set_variable = { name = v3s_rank_$YEAR$ value = 233 } }
+	else_if = { limit = { global_country_ranking = 234 } set_variable = { name = v3s_rank_$YEAR$ value = 234 } }
+	else_if = { limit = { global_country_ranking = 235 } set_variable = { name = v3s_rank_$YEAR$ value = 235 } }
+	else_if = { limit = { global_country_ranking = 236 } set_variable = { name = v3s_rank_$YEAR$ value = 236 } }
+	else_if = { limit = { global_country_ranking = 237 } set_variable = { name = v3s_rank_$YEAR$ value = 237 } }
+	else_if = { limit = { global_country_ranking = 238 } set_variable = { name = v3s_rank_$YEAR$ value = 238 } }
+	else_if = { limit = { global_country_ranking = 239 } set_variable = { name = v3s_rank_$YEAR$ value = 239 } }
+	else_if = { limit = { global_country_ranking = 240 } set_variable = { name = v3s_rank_$YEAR$ value = 240 } }
+	else_if = { limit = { global_country_ranking = 241 } set_variable = { name = v3s_rank_$YEAR$ value = 241 } }
+	else_if = { limit = { global_country_ranking = 242 } set_variable = { name = v3s_rank_$YEAR$ value = 242 } }
+	else_if = { limit = { global_country_ranking = 243 } set_variable = { name = v3s_rank_$YEAR$ value = 243 } }
+	else_if = { limit = { global_country_ranking = 244 } set_variable = { name = v3s_rank_$YEAR$ value = 244 } }
+	else_if = { limit = { global_country_ranking = 245 } set_variable = { name = v3s_rank_$YEAR$ value = 245 } }
+	else_if = { limit = { global_country_ranking = 246 } set_variable = { name = v3s_rank_$YEAR$ value = 246 } }
+	else_if = { limit = { global_country_ranking = 247 } set_variable = { name = v3s_rank_$YEAR$ value = 247 } }
+	else_if = { limit = { global_country_ranking = 248 } set_variable = { name = v3s_rank_$YEAR$ value = 248 } }
+	else_if = { limit = { global_country_ranking = 249 } set_variable = { name = v3s_rank_$YEAR$ value = 249 } }
+	else_if = { limit = { global_country_ranking = 250 } set_variable = { name = v3s_rank_$YEAR$ value = 250 } }
+	else_if = { limit = { global_country_ranking = 251 } set_variable = { name = v3s_rank_$YEAR$ value = 251 } }
+	else_if = { limit = { global_country_ranking = 252 } set_variable = { name = v3s_rank_$YEAR$ value = 252 } }
+	else_if = { limit = { global_country_ranking = 253 } set_variable = { name = v3s_rank_$YEAR$ value = 253 } }
+	else_if = { limit = { global_country_ranking = 254 } set_variable = { name = v3s_rank_$YEAR$ value = 254 } }
+	else_if = { limit = { global_country_ranking = 255 } set_variable = { name = v3s_rank_$YEAR$ value = 255 } }
+	else_if = { limit = { global_country_ranking = 256 } set_variable = { name = v3s_rank_$YEAR$ value = 256 } }
+	else_if = { limit = { global_country_ranking = 257 } set_variable = { name = v3s_rank_$YEAR$ value = 257 } }
+	else_if = { limit = { global_country_ranking = 258 } set_variable = { name = v3s_rank_$YEAR$ value = 258 } }
+	else_if = { limit = { global_country_ranking = 259 } set_variable = { name = v3s_rank_$YEAR$ value = 259 } }
+	else_if = { limit = { global_country_ranking = 260 } set_variable = { name = v3s_rank_$YEAR$ value = 260 } }
+	else_if = { limit = { global_country_ranking = 261 } set_variable = { name = v3s_rank_$YEAR$ value = 261 } }
+	else_if = { limit = { global_country_ranking = 262 } set_variable = { name = v3s_rank_$YEAR$ value = 262 } }
+	else_if = { limit = { global_country_ranking = 263 } set_variable = { name = v3s_rank_$YEAR$ value = 263 } }
+	else_if = { limit = { global_country_ranking = 264 } set_variable = { name = v3s_rank_$YEAR$ value = 264 } }
+	else_if = { limit = { global_country_ranking = 265 } set_variable = { name = v3s_rank_$YEAR$ value = 265 } }
+	else_if = { limit = { global_country_ranking = 266 } set_variable = { name = v3s_rank_$YEAR$ value = 266 } }
+	else_if = { limit = { global_country_ranking = 267 } set_variable = { name = v3s_rank_$YEAR$ value = 267 } }
+	else_if = { limit = { global_country_ranking = 268 } set_variable = { name = v3s_rank_$YEAR$ value = 268 } }
+	else_if = { limit = { global_country_ranking = 269 } set_variable = { name = v3s_rank_$YEAR$ value = 269 } }
+	else_if = { limit = { global_country_ranking = 270 } set_variable = { name = v3s_rank_$YEAR$ value = 270 } }
+	else_if = { limit = { global_country_ranking = 271 } set_variable = { name = v3s_rank_$YEAR$ value = 271 } }
+	else_if = { limit = { global_country_ranking = 272 } set_variable = { name = v3s_rank_$YEAR$ value = 272 } }
+	else_if = { limit = { global_country_ranking = 273 } set_variable = { name = v3s_rank_$YEAR$ value = 273 } }
+	else_if = { limit = { global_country_ranking = 274 } set_variable = { name = v3s_rank_$YEAR$ value = 274 } }
+	else_if = { limit = { global_country_ranking = 275 } set_variable = { name = v3s_rank_$YEAR$ value = 275 } }
+	else_if = { limit = { global_country_ranking = 276 } set_variable = { name = v3s_rank_$YEAR$ value = 276 } }
+	else_if = { limit = { global_country_ranking = 277 } set_variable = { name = v3s_rank_$YEAR$ value = 277 } }
+	else_if = { limit = { global_country_ranking = 278 } set_variable = { name = v3s_rank_$YEAR$ value = 278 } }
+	else_if = { limit = { global_country_ranking = 279 } set_variable = { name = v3s_rank_$YEAR$ value = 279 } }
+	else_if = { limit = { global_country_ranking = 280 } set_variable = { name = v3s_rank_$YEAR$ value = 280 } }
+	else_if = { limit = { global_country_ranking = 281 } set_variable = { name = v3s_rank_$YEAR$ value = 281 } }
+	else_if = { limit = { global_country_ranking = 282 } set_variable = { name = v3s_rank_$YEAR$ value = 282 } }
+	else_if = { limit = { global_country_ranking = 283 } set_variable = { name = v3s_rank_$YEAR$ value = 283 } }
+	else_if = { limit = { global_country_ranking = 284 } set_variable = { name = v3s_rank_$YEAR$ value = 284 } }
+	else_if = { limit = { global_country_ranking = 285 } set_variable = { name = v3s_rank_$YEAR$ value = 285 } }
+	else_if = { limit = { global_country_ranking = 286 } set_variable = { name = v3s_rank_$YEAR$ value = 286 } }
+	else_if = { limit = { global_country_ranking = 287 } set_variable = { name = v3s_rank_$YEAR$ value = 287 } }
+	else_if = { limit = { global_country_ranking = 288 } set_variable = { name = v3s_rank_$YEAR$ value = 288 } }
+	else_if = { limit = { global_country_ranking = 289 } set_variable = { name = v3s_rank_$YEAR$ value = 289 } }
+	else_if = { limit = { global_country_ranking = 290 } set_variable = { name = v3s_rank_$YEAR$ value = 290 } }
+	else_if = { limit = { global_country_ranking = 291 } set_variable = { name = v3s_rank_$YEAR$ value = 291 } }
+	else_if = { limit = { global_country_ranking = 292 } set_variable = { name = v3s_rank_$YEAR$ value = 292 } }
+	else_if = { limit = { global_country_ranking = 293 } set_variable = { name = v3s_rank_$YEAR$ value = 293 } }
+	else_if = { limit = { global_country_ranking = 294 } set_variable = { name = v3s_rank_$YEAR$ value = 294 } }
+	else_if = { limit = { global_country_ranking = 295 } set_variable = { name = v3s_rank_$YEAR$ value = 295 } }
+	else_if = { limit = { global_country_ranking = 296 } set_variable = { name = v3s_rank_$YEAR$ value = 296 } }
+	else_if = { limit = { global_country_ranking = 297 } set_variable = { name = v3s_rank_$YEAR$ value = 297 } }
+	else_if = { limit = { global_country_ranking = 298 } set_variable = { name = v3s_rank_$YEAR$ value = 298 } }
+	else_if = { limit = { global_country_ranking = 299 } set_variable = { name = v3s_rank_$YEAR$ value = 299 } }
+	else_if = { limit = { global_country_ranking = 300 } set_variable = { name = v3s_rank_$YEAR$ value = 300 } }
+}
+
+# GDP owned by us in foreign countries -> v3s_fgdp_$YEAR$.
+# Sums, over every other country, the part of that country's GDP owned by us.
+v3s_record_foreign_gdp = {
+	set_variable = { name = v3s_fgdp_$YEAR$ value = 0 }
+	save_scope_as = v3s_home_country
+	every_country = {
+		limit = { NOT = { this = scope:v3s_home_country } }
+		save_scope_as = v3s_host_country
+		set_variable = { name = v3s_tmp_owned_gdp value = v3s_owned_by_home_value }
+		scope:v3s_home_country = {
+			change_variable = {
+				name = v3s_fgdp_$YEAR$
+				add = scope:v3s_host_country.var:v3s_tmp_owned_gdp
+			}
+			scope:v3s_host_country = { remove_variable = v3s_tmp_owned_gdp }
+		}
+	}
 }
 
 # Root scope: country. Reads the current year and stores this year's snapshot.
@@ -128,106 +454,105 @@ v3s_record_yearly = {
 # Root scope: country. Same chain, but only writes a year that has no snapshot yet.
 # Used by the manual decision so it cannot overwrite the 1 January snapshot.
 v3s_record_yearly_if_missing = {
-	if = { limit = { year = 1836 NOT = { has_variable = v3s_gdp_1836 } } v3s_record_year = { YEAR = 1836 } }
-	else_if = { limit = { year = 1837 NOT = { has_variable = v3s_gdp_1837 } } v3s_record_year = { YEAR = 1837 } }
-	else_if = { limit = { year = 1838 NOT = { has_variable = v3s_gdp_1838 } } v3s_record_year = { YEAR = 1838 } }
-	else_if = { limit = { year = 1839 NOT = { has_variable = v3s_gdp_1839 } } v3s_record_year = { YEAR = 1839 } }
-	else_if = { limit = { year = 1840 NOT = { has_variable = v3s_gdp_1840 } } v3s_record_year = { YEAR = 1840 } }
-	else_if = { limit = { year = 1841 NOT = { has_variable = v3s_gdp_1841 } } v3s_record_year = { YEAR = 1841 } }
-	else_if = { limit = { year = 1842 NOT = { has_variable = v3s_gdp_1842 } } v3s_record_year = { YEAR = 1842 } }
-	else_if = { limit = { year = 1843 NOT = { has_variable = v3s_gdp_1843 } } v3s_record_year = { YEAR = 1843 } }
-	else_if = { limit = { year = 1844 NOT = { has_variable = v3s_gdp_1844 } } v3s_record_year = { YEAR = 1844 } }
-	else_if = { limit = { year = 1845 NOT = { has_variable = v3s_gdp_1845 } } v3s_record_year = { YEAR = 1845 } }
-	else_if = { limit = { year = 1846 NOT = { has_variable = v3s_gdp_1846 } } v3s_record_year = { YEAR = 1846 } }
-	else_if = { limit = { year = 1847 NOT = { has_variable = v3s_gdp_1847 } } v3s_record_year = { YEAR = 1847 } }
-	else_if = { limit = { year = 1848 NOT = { has_variable = v3s_gdp_1848 } } v3s_record_year = { YEAR = 1848 } }
-	else_if = { limit = { year = 1849 NOT = { has_variable = v3s_gdp_1849 } } v3s_record_year = { YEAR = 1849 } }
-	else_if = { limit = { year = 1850 NOT = { has_variable = v3s_gdp_1850 } } v3s_record_year = { YEAR = 1850 } }
-	else_if = { limit = { year = 1851 NOT = { has_variable = v3s_gdp_1851 } } v3s_record_year = { YEAR = 1851 } }
-	else_if = { limit = { year = 1852 NOT = { has_variable = v3s_gdp_1852 } } v3s_record_year = { YEAR = 1852 } }
-	else_if = { limit = { year = 1853 NOT = { has_variable = v3s_gdp_1853 } } v3s_record_year = { YEAR = 1853 } }
-	else_if = { limit = { year = 1854 NOT = { has_variable = v3s_gdp_1854 } } v3s_record_year = { YEAR = 1854 } }
-	else_if = { limit = { year = 1855 NOT = { has_variable = v3s_gdp_1855 } } v3s_record_year = { YEAR = 1855 } }
-	else_if = { limit = { year = 1856 NOT = { has_variable = v3s_gdp_1856 } } v3s_record_year = { YEAR = 1856 } }
-	else_if = { limit = { year = 1857 NOT = { has_variable = v3s_gdp_1857 } } v3s_record_year = { YEAR = 1857 } }
-	else_if = { limit = { year = 1858 NOT = { has_variable = v3s_gdp_1858 } } v3s_record_year = { YEAR = 1858 } }
-	else_if = { limit = { year = 1859 NOT = { has_variable = v3s_gdp_1859 } } v3s_record_year = { YEAR = 1859 } }
-	else_if = { limit = { year = 1860 NOT = { has_variable = v3s_gdp_1860 } } v3s_record_year = { YEAR = 1860 } }
-	else_if = { limit = { year = 1861 NOT = { has_variable = v3s_gdp_1861 } } v3s_record_year = { YEAR = 1861 } }
-	else_if = { limit = { year = 1862 NOT = { has_variable = v3s_gdp_1862 } } v3s_record_year = { YEAR = 1862 } }
-	else_if = { limit = { year = 1863 NOT = { has_variable = v3s_gdp_1863 } } v3s_record_year = { YEAR = 1863 } }
-	else_if = { limit = { year = 1864 NOT = { has_variable = v3s_gdp_1864 } } v3s_record_year = { YEAR = 1864 } }
-	else_if = { limit = { year = 1865 NOT = { has_variable = v3s_gdp_1865 } } v3s_record_year = { YEAR = 1865 } }
-	else_if = { limit = { year = 1866 NOT = { has_variable = v3s_gdp_1866 } } v3s_record_year = { YEAR = 1866 } }
-	else_if = { limit = { year = 1867 NOT = { has_variable = v3s_gdp_1867 } } v3s_record_year = { YEAR = 1867 } }
-	else_if = { limit = { year = 1868 NOT = { has_variable = v3s_gdp_1868 } } v3s_record_year = { YEAR = 1868 } }
-	else_if = { limit = { year = 1869 NOT = { has_variable = v3s_gdp_1869 } } v3s_record_year = { YEAR = 1869 } }
-	else_if = { limit = { year = 1870 NOT = { has_variable = v3s_gdp_1870 } } v3s_record_year = { YEAR = 1870 } }
-	else_if = { limit = { year = 1871 NOT = { has_variable = v3s_gdp_1871 } } v3s_record_year = { YEAR = 1871 } }
-	else_if = { limit = { year = 1872 NOT = { has_variable = v3s_gdp_1872 } } v3s_record_year = { YEAR = 1872 } }
-	else_if = { limit = { year = 1873 NOT = { has_variable = v3s_gdp_1873 } } v3s_record_year = { YEAR = 1873 } }
-	else_if = { limit = { year = 1874 NOT = { has_variable = v3s_gdp_1874 } } v3s_record_year = { YEAR = 1874 } }
-	else_if = { limit = { year = 1875 NOT = { has_variable = v3s_gdp_1875 } } v3s_record_year = { YEAR = 1875 } }
-	else_if = { limit = { year = 1876 NOT = { has_variable = v3s_gdp_1876 } } v3s_record_year = { YEAR = 1876 } }
-	else_if = { limit = { year = 1877 NOT = { has_variable = v3s_gdp_1877 } } v3s_record_year = { YEAR = 1877 } }
-	else_if = { limit = { year = 1878 NOT = { has_variable = v3s_gdp_1878 } } v3s_record_year = { YEAR = 1878 } }
-	else_if = { limit = { year = 1879 NOT = { has_variable = v3s_gdp_1879 } } v3s_record_year = { YEAR = 1879 } }
-	else_if = { limit = { year = 1880 NOT = { has_variable = v3s_gdp_1880 } } v3s_record_year = { YEAR = 1880 } }
-	else_if = { limit = { year = 1881 NOT = { has_variable = v3s_gdp_1881 } } v3s_record_year = { YEAR = 1881 } }
-	else_if = { limit = { year = 1882 NOT = { has_variable = v3s_gdp_1882 } } v3s_record_year = { YEAR = 1882 } }
-	else_if = { limit = { year = 1883 NOT = { has_variable = v3s_gdp_1883 } } v3s_record_year = { YEAR = 1883 } }
-	else_if = { limit = { year = 1884 NOT = { has_variable = v3s_gdp_1884 } } v3s_record_year = { YEAR = 1884 } }
-	else_if = { limit = { year = 1885 NOT = { has_variable = v3s_gdp_1885 } } v3s_record_year = { YEAR = 1885 } }
-	else_if = { limit = { year = 1886 NOT = { has_variable = v3s_gdp_1886 } } v3s_record_year = { YEAR = 1886 } }
-	else_if = { limit = { year = 1887 NOT = { has_variable = v3s_gdp_1887 } } v3s_record_year = { YEAR = 1887 } }
-	else_if = { limit = { year = 1888 NOT = { has_variable = v3s_gdp_1888 } } v3s_record_year = { YEAR = 1888 } }
-	else_if = { limit = { year = 1889 NOT = { has_variable = v3s_gdp_1889 } } v3s_record_year = { YEAR = 1889 } }
-	else_if = { limit = { year = 1890 NOT = { has_variable = v3s_gdp_1890 } } v3s_record_year = { YEAR = 1890 } }
-	else_if = { limit = { year = 1891 NOT = { has_variable = v3s_gdp_1891 } } v3s_record_year = { YEAR = 1891 } }
-	else_if = { limit = { year = 1892 NOT = { has_variable = v3s_gdp_1892 } } v3s_record_year = { YEAR = 1892 } }
-	else_if = { limit = { year = 1893 NOT = { has_variable = v3s_gdp_1893 } } v3s_record_year = { YEAR = 1893 } }
-	else_if = { limit = { year = 1894 NOT = { has_variable = v3s_gdp_1894 } } v3s_record_year = { YEAR = 1894 } }
-	else_if = { limit = { year = 1895 NOT = { has_variable = v3s_gdp_1895 } } v3s_record_year = { YEAR = 1895 } }
-	else_if = { limit = { year = 1896 NOT = { has_variable = v3s_gdp_1896 } } v3s_record_year = { YEAR = 1896 } }
-	else_if = { limit = { year = 1897 NOT = { has_variable = v3s_gdp_1897 } } v3s_record_year = { YEAR = 1897 } }
-	else_if = { limit = { year = 1898 NOT = { has_variable = v3s_gdp_1898 } } v3s_record_year = { YEAR = 1898 } }
-	else_if = { limit = { year = 1899 NOT = { has_variable = v3s_gdp_1899 } } v3s_record_year = { YEAR = 1899 } }
-	else_if = { limit = { year = 1900 NOT = { has_variable = v3s_gdp_1900 } } v3s_record_year = { YEAR = 1900 } }
-	else_if = { limit = { year = 1901 NOT = { has_variable = v3s_gdp_1901 } } v3s_record_year = { YEAR = 1901 } }
-	else_if = { limit = { year = 1902 NOT = { has_variable = v3s_gdp_1902 } } v3s_record_year = { YEAR = 1902 } }
-	else_if = { limit = { year = 1903 NOT = { has_variable = v3s_gdp_1903 } } v3s_record_year = { YEAR = 1903 } }
-	else_if = { limit = { year = 1904 NOT = { has_variable = v3s_gdp_1904 } } v3s_record_year = { YEAR = 1904 } }
-	else_if = { limit = { year = 1905 NOT = { has_variable = v3s_gdp_1905 } } v3s_record_year = { YEAR = 1905 } }
-	else_if = { limit = { year = 1906 NOT = { has_variable = v3s_gdp_1906 } } v3s_record_year = { YEAR = 1906 } }
-	else_if = { limit = { year = 1907 NOT = { has_variable = v3s_gdp_1907 } } v3s_record_year = { YEAR = 1907 } }
-	else_if = { limit = { year = 1908 NOT = { has_variable = v3s_gdp_1908 } } v3s_record_year = { YEAR = 1908 } }
-	else_if = { limit = { year = 1909 NOT = { has_variable = v3s_gdp_1909 } } v3s_record_year = { YEAR = 1909 } }
-	else_if = { limit = { year = 1910 NOT = { has_variable = v3s_gdp_1910 } } v3s_record_year = { YEAR = 1910 } }
-	else_if = { limit = { year = 1911 NOT = { has_variable = v3s_gdp_1911 } } v3s_record_year = { YEAR = 1911 } }
-	else_if = { limit = { year = 1912 NOT = { has_variable = v3s_gdp_1912 } } v3s_record_year = { YEAR = 1912 } }
-	else_if = { limit = { year = 1913 NOT = { has_variable = v3s_gdp_1913 } } v3s_record_year = { YEAR = 1913 } }
-	else_if = { limit = { year = 1914 NOT = { has_variable = v3s_gdp_1914 } } v3s_record_year = { YEAR = 1914 } }
-	else_if = { limit = { year = 1915 NOT = { has_variable = v3s_gdp_1915 } } v3s_record_year = { YEAR = 1915 } }
-	else_if = { limit = { year = 1916 NOT = { has_variable = v3s_gdp_1916 } } v3s_record_year = { YEAR = 1916 } }
-	else_if = { limit = { year = 1917 NOT = { has_variable = v3s_gdp_1917 } } v3s_record_year = { YEAR = 1917 } }
-	else_if = { limit = { year = 1918 NOT = { has_variable = v3s_gdp_1918 } } v3s_record_year = { YEAR = 1918 } }
-	else_if = { limit = { year = 1919 NOT = { has_variable = v3s_gdp_1919 } } v3s_record_year = { YEAR = 1919 } }
-	else_if = { limit = { year = 1920 NOT = { has_variable = v3s_gdp_1920 } } v3s_record_year = { YEAR = 1920 } }
-	else_if = { limit = { year = 1921 NOT = { has_variable = v3s_gdp_1921 } } v3s_record_year = { YEAR = 1921 } }
-	else_if = { limit = { year = 1922 NOT = { has_variable = v3s_gdp_1922 } } v3s_record_year = { YEAR = 1922 } }
-	else_if = { limit = { year = 1923 NOT = { has_variable = v3s_gdp_1923 } } v3s_record_year = { YEAR = 1923 } }
-	else_if = { limit = { year = 1924 NOT = { has_variable = v3s_gdp_1924 } } v3s_record_year = { YEAR = 1924 } }
-	else_if = { limit = { year = 1925 NOT = { has_variable = v3s_gdp_1925 } } v3s_record_year = { YEAR = 1925 } }
-	else_if = { limit = { year = 1926 NOT = { has_variable = v3s_gdp_1926 } } v3s_record_year = { YEAR = 1926 } }
-	else_if = { limit = { year = 1927 NOT = { has_variable = v3s_gdp_1927 } } v3s_record_year = { YEAR = 1927 } }
-	else_if = { limit = { year = 1928 NOT = { has_variable = v3s_gdp_1928 } } v3s_record_year = { YEAR = 1928 } }
-	else_if = { limit = { year = 1929 NOT = { has_variable = v3s_gdp_1929 } } v3s_record_year = { YEAR = 1929 } }
-	else_if = { limit = { year = 1930 NOT = { has_variable = v3s_gdp_1930 } } v3s_record_year = { YEAR = 1930 } }
-	else_if = { limit = { year = 1931 NOT = { has_variable = v3s_gdp_1931 } } v3s_record_year = { YEAR = 1931 } }
-	else_if = { limit = { year = 1932 NOT = { has_variable = v3s_gdp_1932 } } v3s_record_year = { YEAR = 1932 } }
-	else_if = { limit = { year = 1933 NOT = { has_variable = v3s_gdp_1933 } } v3s_record_year = { YEAR = 1933 } }
-	else_if = { limit = { year = 1934 NOT = { has_variable = v3s_gdp_1934 } } v3s_record_year = { YEAR = 1934 } }
-	else_if = { limit = { year = 1935 NOT = { has_variable = v3s_gdp_1935 } } v3s_record_year = { YEAR = 1935 } }
-	else_if = { limit = { year = 1936 NOT = { has_variable = v3s_gdp_1936 } } v3s_record_year = { YEAR = 1936 } }
+	if = { limit = { year = 1836 NOT = { has_variable = v3s_fin_1836 } } v3s_record_year = { YEAR = 1836 } }
+	else_if = { limit = { year = 1837 NOT = { has_variable = v3s_fin_1837 } } v3s_record_year = { YEAR = 1837 } }
+	else_if = { limit = { year = 1838 NOT = { has_variable = v3s_fin_1838 } } v3s_record_year = { YEAR = 1838 } }
+	else_if = { limit = { year = 1839 NOT = { has_variable = v3s_fin_1839 } } v3s_record_year = { YEAR = 1839 } }
+	else_if = { limit = { year = 1840 NOT = { has_variable = v3s_fin_1840 } } v3s_record_year = { YEAR = 1840 } }
+	else_if = { limit = { year = 1841 NOT = { has_variable = v3s_fin_1841 } } v3s_record_year = { YEAR = 1841 } }
+	else_if = { limit = { year = 1842 NOT = { has_variable = v3s_fin_1842 } } v3s_record_year = { YEAR = 1842 } }
+	else_if = { limit = { year = 1843 NOT = { has_variable = v3s_fin_1843 } } v3s_record_year = { YEAR = 1843 } }
+	else_if = { limit = { year = 1844 NOT = { has_variable = v3s_fin_1844 } } v3s_record_year = { YEAR = 1844 } }
+	else_if = { limit = { year = 1845 NOT = { has_variable = v3s_fin_1845 } } v3s_record_year = { YEAR = 1845 } }
+	else_if = { limit = { year = 1846 NOT = { has_variable = v3s_fin_1846 } } v3s_record_year = { YEAR = 1846 } }
+	else_if = { limit = { year = 1847 NOT = { has_variable = v3s_fin_1847 } } v3s_record_year = { YEAR = 1847 } }
+	else_if = { limit = { year = 1848 NOT = { has_variable = v3s_fin_1848 } } v3s_record_year = { YEAR = 1848 } }
+	else_if = { limit = { year = 1849 NOT = { has_variable = v3s_fin_1849 } } v3s_record_year = { YEAR = 1849 } }
+	else_if = { limit = { year = 1850 NOT = { has_variable = v3s_fin_1850 } } v3s_record_year = { YEAR = 1850 } }
+	else_if = { limit = { year = 1851 NOT = { has_variable = v3s_fin_1851 } } v3s_record_year = { YEAR = 1851 } }
+	else_if = { limit = { year = 1852 NOT = { has_variable = v3s_fin_1852 } } v3s_record_year = { YEAR = 1852 } }
+	else_if = { limit = { year = 1853 NOT = { has_variable = v3s_fin_1853 } } v3s_record_year = { YEAR = 1853 } }
+	else_if = { limit = { year = 1854 NOT = { has_variable = v3s_fin_1854 } } v3s_record_year = { YEAR = 1854 } }
+	else_if = { limit = { year = 1855 NOT = { has_variable = v3s_fin_1855 } } v3s_record_year = { YEAR = 1855 } }
+	else_if = { limit = { year = 1856 NOT = { has_variable = v3s_fin_1856 } } v3s_record_year = { YEAR = 1856 } }
+	else_if = { limit = { year = 1857 NOT = { has_variable = v3s_fin_1857 } } v3s_record_year = { YEAR = 1857 } }
+	else_if = { limit = { year = 1858 NOT = { has_variable = v3s_fin_1858 } } v3s_record_year = { YEAR = 1858 } }
+	else_if = { limit = { year = 1859 NOT = { has_variable = v3s_fin_1859 } } v3s_record_year = { YEAR = 1859 } }
+	else_if = { limit = { year = 1860 NOT = { has_variable = v3s_fin_1860 } } v3s_record_year = { YEAR = 1860 } }
+	else_if = { limit = { year = 1861 NOT = { has_variable = v3s_fin_1861 } } v3s_record_year = { YEAR = 1861 } }
+	else_if = { limit = { year = 1862 NOT = { has_variable = v3s_fin_1862 } } v3s_record_year = { YEAR = 1862 } }
+	else_if = { limit = { year = 1863 NOT = { has_variable = v3s_fin_1863 } } v3s_record_year = { YEAR = 1863 } }
+	else_if = { limit = { year = 1864 NOT = { has_variable = v3s_fin_1864 } } v3s_record_year = { YEAR = 1864 } }
+	else_if = { limit = { year = 1865 NOT = { has_variable = v3s_fin_1865 } } v3s_record_year = { YEAR = 1865 } }
+	else_if = { limit = { year = 1866 NOT = { has_variable = v3s_fin_1866 } } v3s_record_year = { YEAR = 1866 } }
+	else_if = { limit = { year = 1867 NOT = { has_variable = v3s_fin_1867 } } v3s_record_year = { YEAR = 1867 } }
+	else_if = { limit = { year = 1868 NOT = { has_variable = v3s_fin_1868 } } v3s_record_year = { YEAR = 1868 } }
+	else_if = { limit = { year = 1869 NOT = { has_variable = v3s_fin_1869 } } v3s_record_year = { YEAR = 1869 } }
+	else_if = { limit = { year = 1870 NOT = { has_variable = v3s_fin_1870 } } v3s_record_year = { YEAR = 1870 } }
+	else_if = { limit = { year = 1871 NOT = { has_variable = v3s_fin_1871 } } v3s_record_year = { YEAR = 1871 } }
+	else_if = { limit = { year = 1872 NOT = { has_variable = v3s_fin_1872 } } v3s_record_year = { YEAR = 1872 } }
+	else_if = { limit = { year = 1873 NOT = { has_variable = v3s_fin_1873 } } v3s_record_year = { YEAR = 1873 } }
+	else_if = { limit = { year = 1874 NOT = { has_variable = v3s_fin_1874 } } v3s_record_year = { YEAR = 1874 } }
+	else_if = { limit = { year = 1875 NOT = { has_variable = v3s_fin_1875 } } v3s_record_year = { YEAR = 1875 } }
+	else_if = { limit = { year = 1876 NOT = { has_variable = v3s_fin_1876 } } v3s_record_year = { YEAR = 1876 } }
+	else_if = { limit = { year = 1877 NOT = { has_variable = v3s_fin_1877 } } v3s_record_year = { YEAR = 1877 } }
+	else_if = { limit = { year = 1878 NOT = { has_variable = v3s_fin_1878 } } v3s_record_year = { YEAR = 1878 } }
+	else_if = { limit = { year = 1879 NOT = { has_variable = v3s_fin_1879 } } v3s_record_year = { YEAR = 1879 } }
+	else_if = { limit = { year = 1880 NOT = { has_variable = v3s_fin_1880 } } v3s_record_year = { YEAR = 1880 } }
+	else_if = { limit = { year = 1881 NOT = { has_variable = v3s_fin_1881 } } v3s_record_year = { YEAR = 1881 } }
+	else_if = { limit = { year = 1882 NOT = { has_variable = v3s_fin_1882 } } v3s_record_year = { YEAR = 1882 } }
+	else_if = { limit = { year = 1883 NOT = { has_variable = v3s_fin_1883 } } v3s_record_year = { YEAR = 1883 } }
+	else_if = { limit = { year = 1884 NOT = { has_variable = v3s_fin_1884 } } v3s_record_year = { YEAR = 1884 } }
+	else_if = { limit = { year = 1885 NOT = { has_variable = v3s_fin_1885 } } v3s_record_year = { YEAR = 1885 } }
+	else_if = { limit = { year = 1886 NOT = { has_variable = v3s_fin_1886 } } v3s_record_year = { YEAR = 1886 } }
+	else_if = { limit = { year = 1887 NOT = { has_variable = v3s_fin_1887 } } v3s_record_year = { YEAR = 1887 } }
+	else_if = { limit = { year = 1888 NOT = { has_variable = v3s_fin_1888 } } v3s_record_year = { YEAR = 1888 } }
+	else_if = { limit = { year = 1889 NOT = { has_variable = v3s_fin_1889 } } v3s_record_year = { YEAR = 1889 } }
+	else_if = { limit = { year = 1890 NOT = { has_variable = v3s_fin_1890 } } v3s_record_year = { YEAR = 1890 } }
+	else_if = { limit = { year = 1891 NOT = { has_variable = v3s_fin_1891 } } v3s_record_year = { YEAR = 1891 } }
+	else_if = { limit = { year = 1892 NOT = { has_variable = v3s_fin_1892 } } v3s_record_year = { YEAR = 1892 } }
+	else_if = { limit = { year = 1893 NOT = { has_variable = v3s_fin_1893 } } v3s_record_year = { YEAR = 1893 } }
+	else_if = { limit = { year = 1894 NOT = { has_variable = v3s_fin_1894 } } v3s_record_year = { YEAR = 1894 } }
+	else_if = { limit = { year = 1895 NOT = { has_variable = v3s_fin_1895 } } v3s_record_year = { YEAR = 1895 } }
+	else_if = { limit = { year = 1896 NOT = { has_variable = v3s_fin_1896 } } v3s_record_year = { YEAR = 1896 } }
+	else_if = { limit = { year = 1897 NOT = { has_variable = v3s_fin_1897 } } v3s_record_year = { YEAR = 1897 } }
+	else_if = { limit = { year = 1898 NOT = { has_variable = v3s_fin_1898 } } v3s_record_year = { YEAR = 1898 } }
+	else_if = { limit = { year = 1899 NOT = { has_variable = v3s_fin_1899 } } v3s_record_year = { YEAR = 1899 } }
+	else_if = { limit = { year = 1900 NOT = { has_variable = v3s_fin_1900 } } v3s_record_year = { YEAR = 1900 } }
+	else_if = { limit = { year = 1901 NOT = { has_variable = v3s_fin_1901 } } v3s_record_year = { YEAR = 1901 } }
+	else_if = { limit = { year = 1902 NOT = { has_variable = v3s_fin_1902 } } v3s_record_year = { YEAR = 1902 } }
+	else_if = { limit = { year = 1903 NOT = { has_variable = v3s_fin_1903 } } v3s_record_year = { YEAR = 1903 } }
+	else_if = { limit = { year = 1904 NOT = { has_variable = v3s_fin_1904 } } v3s_record_year = { YEAR = 1904 } }
+	else_if = { limit = { year = 1905 NOT = { has_variable = v3s_fin_1905 } } v3s_record_year = { YEAR = 1905 } }
+	else_if = { limit = { year = 1906 NOT = { has_variable = v3s_fin_1906 } } v3s_record_year = { YEAR = 1906 } }
+	else_if = { limit = { year = 1907 NOT = { has_variable = v3s_fin_1907 } } v3s_record_year = { YEAR = 1907 } }
+	else_if = { limit = { year = 1908 NOT = { has_variable = v3s_fin_1908 } } v3s_record_year = { YEAR = 1908 } }
+	else_if = { limit = { year = 1909 NOT = { has_variable = v3s_fin_1909 } } v3s_record_year = { YEAR = 1909 } }
+	else_if = { limit = { year = 1910 NOT = { has_variable = v3s_fin_1910 } } v3s_record_year = { YEAR = 1910 } }
+	else_if = { limit = { year = 1911 NOT = { has_variable = v3s_fin_1911 } } v3s_record_year = { YEAR = 1911 } }
+	else_if = { limit = { year = 1912 NOT = { has_variable = v3s_fin_1912 } } v3s_record_year = { YEAR = 1912 } }
+	else_if = { limit = { year = 1913 NOT = { has_variable = v3s_fin_1913 } } v3s_record_year = { YEAR = 1913 } }
+	else_if = { limit = { year = 1914 NOT = { has_variable = v3s_fin_1914 } } v3s_record_year = { YEAR = 1914 } }
+	else_if = { limit = { year = 1915 NOT = { has_variable = v3s_fin_1915 } } v3s_record_year = { YEAR = 1915 } }
+	else_if = { limit = { year = 1916 NOT = { has_variable = v3s_fin_1916 } } v3s_record_year = { YEAR = 1916 } }
+	else_if = { limit = { year = 1917 NOT = { has_variable = v3s_fin_1917 } } v3s_record_year = { YEAR = 1917 } }
+	else_if = { limit = { year = 1918 NOT = { has_variable = v3s_fin_1918 } } v3s_record_year = { YEAR = 1918 } }
+	else_if = { limit = { year = 1919 NOT = { has_variable = v3s_fin_1919 } } v3s_record_year = { YEAR = 1919 } }
+	else_if = { limit = { year = 1920 NOT = { has_variable = v3s_fin_1920 } } v3s_record_year = { YEAR = 1920 } }
+	else_if = { limit = { year = 1921 NOT = { has_variable = v3s_fin_1921 } } v3s_record_year = { YEAR = 1921 } }
+	else_if = { limit = { year = 1922 NOT = { has_variable = v3s_fin_1922 } } v3s_record_year = { YEAR = 1922 } }
+	else_if = { limit = { year = 1923 NOT = { has_variable = v3s_fin_1923 } } v3s_record_year = { YEAR = 1923 } }
+	else_if = { limit = { year = 1924 NOT = { has_variable = v3s_fin_1924 } } v3s_record_year = { YEAR = 1924 } }
+	else_if = { limit = { year = 1925 NOT = { has_variable = v3s_fin_1925 } } v3s_record_year = { YEAR = 1925 } }
+	else_if = { limit = { year = 1926 NOT = { has_variable = v3s_fin_1926 } } v3s_record_year = { YEAR = 1926 } }
+	else_if = { limit = { year = 1927 NOT = { has_variable = v3s_fin_1927 } } v3s_record_year = { YEAR = 1927 } }
+	else_if = { limit = { year = 1928 NOT = { has_variable = v3s_fin_1928 } } v3s_record_year = { YEAR = 1928 } }
+	else_if = { limit = { year = 1929 NOT = { has_variable = v3s_fin_1929 } } v3s_record_year = { YEAR = 1929 } }
+	else_if = { limit = { year = 1930 NOT = { has_variable = v3s_fin_1930 } } v3s_record_year = { YEAR = 1930 } }
+	else_if = { limit = { year = 1931 NOT = { has_variable = v3s_fin_1931 } } v3s_record_year = { YEAR = 1931 } }
+	else_if = { limit = { year = 1932 NOT = { has_variable = v3s_fin_1932 } } v3s_record_year = { YEAR = 1932 } }
+	else_if = { limit = { year = 1933 NOT = { has_variable = v3s_fin_1933 } } v3s_record_year = { YEAR = 1933 } }
+	else_if = { limit = { year = 1934 NOT = { has_variable = v3s_fin_1934 } } v3s_record_year = { YEAR = 1934 } }
+	else_if = { limit = { year = 1935 NOT = { has_variable = v3s_fin_1935 } } v3s_record_year = { YEAR = 1935 } }
+	else_if = { limit = { year = 1936 NOT = { has_variable = v3s_fin_1936 } } v3s_record_year = { YEAR = 1936 } }
 }
-

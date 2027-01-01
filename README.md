@@ -1,8 +1,8 @@
 # V3 统计年鉴（V3 Statistical Yearbook）
 
-> 当前版本 **v0.2.1** ｜ [下载发布包](https://github.com/Poolmorning/vic3-mod/releases/tag/v0.2.1) ｜ [更新日志](CHANGELOG.md)
+> 当前版本 **v0.3.0** ｜ [下载发布包](https://github.com/Poolmorning/vic3-mod/releases/tag/v0.3.0) ｜ [更新日志](CHANGELOG.md)
 
-一个维多利亚 3 mod：**每年 1 月 1 日自动记录玩家国家的 GDP、人口、识字率等 14 项指标**，
+一个维多利亚 3 mod：**每年 1 月 1 日自动记录玩家国家的 GDP、人口、识字率等 15 项指标**，
 在游戏内点一次决议即可把 1836 年以来的全部年度数据写到日志，再用附带脚本一键生成 Excel。
 
 > Victoria 3 的脚本没有直接写 `.xlsx` 的能力，所以链路是：
@@ -81,8 +81,11 @@ V3S;1836;12345678;4.5;21000000;0.412;12.3;55;120;-150000;0.121;0.084;0.0;42;60;1
 双击 mod 文件夹里的 `tools\export_stats.bat`（完整路径：`文档\Paradox Interactive\Victoria 3\mod\V3StatisticalYearbook\tools\export_stats.bat`；也可以在 mod 文件夹里运行 `python tools\export_stats.py`）。
 脚本会自动找到「文档」目录里的 `debug.log`（支持文档文件夹被重定向到 D 盘等情况），在 mod 文件夹的 `tools` 目录生成并在运行结束后自动打开 Excel：
 
-- `v3_stats_export.xlsx` —— 第一个工作表「年度数据」，第二个「走势图」（GDP、人均GDP、人口、识字率、平均生活水平 5 张折线图）
-- `v3_stats_export.csv` —— 纯文本备份，Excel 也能直接打开
+- `v3_stats_export.xlsx`
+  - 工作表「年度数据」：主表（18 列）；GDP / 人口 / 国外GDP 按 K/M/B 缩写显示（1000 → 1K，1000K → 1M，1000M → 1B），GDP增速为百分比
+  - 工作表「走势图」：GDP、人均GDP、人口、识字率、平均生活水平 5 张折线图
+  - 工作表「原始数据」：同样内容的精确数值版（K/M/B 缩写列在这里是完整数字，图表也读取这张表）
+- `v3_stats_export.csv` —— 纯文本备份（与「年度数据」同样的缩写显示），Excel 也能直接打开
 
 其他用法：
 
@@ -94,26 +97,35 @@ python V3StatisticalYearbook/tools/export_stats.py --out "D:\我的表格\普鲁
 > 生成 xlsx 需要 `openpyxl`（`pip install openpyxl`）。没装的话脚本仍会输出 CSV，并提示安装。
 > 每次导出都会把 debug.log 里**每个年份的最后一条** `V3S;` 记录取出来，所以多次点击导出决议、读不同存档都没问题。
 
-## 记录的数据（共 14 项）
+## 记录的数据（共 15 项）
 
 | Excel 列 | 脚本取值 | 说明 |
 |---|---|---|
-| GDP | `gdp` | 国家年度 GDP（游戏脚本的 yearly predicted GDP） |
+| GDP | `gdp` | 国家年度 GDP；主表显示为 K/M/B（如 `22.69M`），精确值在「原始数据」表 |
+| GDP增速 | 由 GDP 计算 | 本年 GDP 相对上一个记录年份的增速（`本年/上一年 - 1`），百分比显示；第一条记录为空 |
 | 人均GDP | `gdp / total_population` | 脚本值 `v3s_gdppc_value` |
-| 人口 | `total_population` | 总人口 |
+| 人口 | `total_population` | 总人口；显示为 K/M/B（如 `34.59M`） |
 | 识字率 | `literacy_rate` | 0–1 小数，Excel 按百分比显示 |
 | 平均生活水平 | `average_sol` | 全国按人口加权的平均 SoL |
 | 合法性 | `legitimacy` | 0–100 |
 | 威望 | `prestige` | |
-| 国库黄金 | `gold_reserves` | 国库储备（可为负数） |
 | 激进派比例 | `radical_fraction` | 0–1，Excel 按百分比显示 |
 | 忠诚派比例 | `loyalist_fraction` | 0–1，Excel 按百分比显示 |
 | 恶名 | `infamy` | |
-| 已研究科技 | `techs_researched` | |
 | 陆军营数 | `army_size` | |
 | 建筑等级 | `building_levels` | 非自给建筑的总等级 |
+| 金融区+公司总部等级 | `v3s_fin_levels_value` | `country_has_building_group_levels(bg_financial_districts)` + `country_has_building_group_levels(bg_company_headquarter)`，即本国金融区与公司总部的建筑等级总和 |
+| 国家排名 | `global_country_ranking` | 世界综合排名名次（1 最好；1–300 逐档匹配），表格里显示为 `#N` |
+| 国外GDP | 对每个外国 `gdp_owned_by(scope:本国)` 求和 | 本国在外国拥有的 GDP 总量（与游戏 GDP 所有权提示里的「在外国拥有的 GDP」同一口径）；显示为 K/M/B |
 
-每条导出行的最后一列是当时的国家名（`[THIS.GetCountry.GetNameNoFormatting]`）。
+> 每条导出行的最后一列是当时的国家名（`[THIS.GetCountry.GetNameNoFormatting]`）。
+>
+> **关于 K/M/B 显示**：`1000 → 1K`、`1000K → 1M`、`1000M → 1B`（最多两位小数、去掉多余的 0）。
+> 主表的 GDP / 人口 / 国外GDP 是缩写文本；要拿精确数字做计算或看图表，用第三个工作表「原始数据」（那里的数值仍是完整数字）。
+>
+> **关于旧格式**：0.2.x 版本写进 `debug.log` 的 14 列老格式行仍能读取，会自动迁移 GDP、人口等旧列；新增的 3 列留空。旧存档首次点「记录本年度统计数据」会补齐当前年份的新指标。
+>
+> **已移除**：旧版的「国库黄金」「已研究科技」两列不再记录与导出。
 
 ## 怎么确认它工作正常
 
@@ -127,7 +139,7 @@ python V3StatisticalYearbook/tools/export_stats.py --out "D:\我的表格\普鲁
 
 - 只记录**玩家操控的国家**；若中途换国家，之前的记录留在旧国家上，新国家从当年开始记。
 - 时间范围 1836–1936（游戏结束年）。之后年份不会记录。
-- 数据存在国家变量里：每年 14 个变量，100 年最多约 1400 个变量/国家，对存档体积和性能影响很小。
+- 数据存在国家变量里：每年 15 个变量，100 年最多约 1500 个变量/国家，对存档体积和性能影响很小。
 - `debug.log` 是游戏的调试日志，会同时包含其他内容；脚本只认 `V3S;` 行，互不影响。
 - 若你的 `debug.log` 里完全没有内容：用 `-debug_mode` 启动参数进一次游戏再试。
 - 依赖游戏版本里的脚本名（`gdp`、`literacy_rate`、`total_population` 等）。若游戏大版本更新后某列恒为 0，多半是名字改了，对照 `error.log` 修一下 `00_v3s_record_effects.txt` 里那一行即可。
@@ -138,7 +150,7 @@ python V3StatisticalYearbook/tools/export_stats.py --out "D:\我的表格\普鲁
   `set_variable = { name = v3s_新代号_$YEAR$ value = 取值名 }`；
   在 `00_v3s_export_effects.txt` 每一年的行里相应位置加
   `[THIS.GetCountry.MakeScope.Var('v3s_新代号_1836').GetValue|0]`；
-  再在 `V3StatisticalYearbook/tools/export_stats.py` 的 `HEADERS` / `DECIMALS` 里补一列。
+  再在 `V3StatisticalYearbook/tools/export_stats.py` 里补 `HEADERS` / `DECIMALS` / `NUMBER_FORMATS` 等。
   （改起来嫌麻烦的话也可以直接让我加。）
-- **改成记录所有国家**：不推荐——每年每国 14 个变量会产生数万个变量，明显拖慢游戏且存档膨胀。
+- **改成记录所有国家**：不推荐——每年每国 15 个变量会产生数万个变量，明显拖慢游戏且存档膨胀。
   如果你确实需要，可以改成"只记录玩家 + 列强"，跟我说需求即可。

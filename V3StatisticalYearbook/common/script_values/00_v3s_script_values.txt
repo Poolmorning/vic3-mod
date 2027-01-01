@@ -11,3 +11,15 @@ v3s_gdppc_value = {
 		value = 0
 	}
 }
+
+# Financial district levels + Company Headquarters levels, in country scope.
+v3s_fin_levels_value = {
+	value = "country_has_building_group_levels(bg_financial_districts)"
+	add = "country_has_building_group_levels(bg_company_headquarter)"
+}
+
+# In a foreign country's scope: how much of that country's GDP is owned by our saved scope.
+# (scope:v3s_home_country is saved by v3s_record_foreign_gdp.)
+v3s_owned_by_home_value = {
+	value = "gdp_owned_by(scope:v3s_home_country)"
+}
